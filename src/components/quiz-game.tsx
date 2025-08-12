@@ -19,65 +19,53 @@ interface Question {
   options: number[];
 }
 
-function generateLocalQuestion(topic: Topic): Question {
+function generateLocalQuestion(topic: Topic, grade: number): Question {
   let num1: number, num2: number, answer: number;
+
+  const getRange = (base: number, multiplier: number) => Math.floor(Math.pow(base, grade) * multiplier);
 
   switch (topic) {
     case 'addition':
-      num1 = Math.floor(Math.random() * 20) + 1;
-      num2 = Math.floor(Math.random() * 20) + 1;
+      num1 = Math.floor(Math.random() * getRange(10, 2));
+      num2 = Math.floor(Math.random() * getRange(10, 2));
       answer = num1 + num2;
-      return {
-        question: `${num1} + ${num2} = ?`,
-        answer,
-        options: generateOptions(answer),
-      };
+      return { question: `${num1} + ${num2} = ?`, answer, options: generateOptions(answer) };
+    
     case 'subtraction':
-      num1 = Math.floor(Math.random() * 20) + 10;
-      num2 = Math.floor(Math.random() * 10) + 1;
+      num1 = Math.floor(Math.random() * getRange(10, 2)) + getRange(5, 1);
+      num2 = Math.floor(Math.random() * getRange(10, 1));
+      if (num1 < num2) [num1, num2] = [num2, num1]; // ensure positive result
       answer = num1 - num2;
-      return {
-        question: `${num1} - ${num2} = ?`,
-        answer,
-        options: generateOptions(answer),
-      };
+      return { question: `${num1} - ${num2} = ?`, answer, options: generateOptions(answer) };
+
     case 'multiplication':
-      num1 = Math.floor(Math.random() * 10) + 1;
-      num2 = Math.floor(Math.random() * 10) + 1;
+      num1 = Math.floor(Math.random() * getRange(5, 2)) + 1;
+      num2 = Math.floor(Math.random() * (grade < 3 ? 10 : getRange(4,2))) + 1;
       answer = num1 * num2;
-      return {
-        question: `${num1} × ${num2} = ?`,
-        answer,
-        options: generateOptions(answer),
-      };
+      return { question: `${num1} × ${num2} = ?`, answer, options: generateOptions(answer) };
+
     case 'division':
-      num2 = Math.floor(Math.random() * 9) + 2; // Divisor
-      answer = Math.floor(Math.random() * 9) + 2; // Result
+      num2 = Math.floor(Math.random() * (getRange(3,2) - 1)) + 2; // Divisor
+      answer = Math.floor(Math.random() * (getRange(3,2) - 1)) + 2; // Result
       num1 = num2 * answer; // Dividend
-      return {
-        question: `${num1} ÷ ${num2} = ?`,
-        answer,
-        options: generateOptions(answer),
-      };
-    default:
-      // Fallback to addition
+      return { question: `${num1} ÷ ${num2} = ?`, answer, options: generateOptions(answer) };
+      
+    default: // Fallback to addition
       num1 = Math.floor(Math.random() * 20) + 1;
       num2 = Math.floor(Math.random() * 20) + 1;
       answer = num1 + num2;
-      return {
-        question: `${num1} + ${num2} = ?`,
-        answer,
-        options: generateOptions(answer),
-      };
+      return { question: `${num1} + ${num2} = ?`, answer, options: generateOptions(answer) };
   }
 }
 
 function generateOptions(correctAnswer: number): number[] {
   const options = new Set<number>();
   options.add(correctAnswer);
+  
+  const maxOffset = Math.max(10, Math.floor(correctAnswer * 0.5));
 
   while (options.size < 4) {
-    const randomOffset = Math.floor(Math.random() * 10) - 5;
+    const randomOffset = Math.floor(Math.random() * (maxOffset * 2)) - maxOffset;
     const incorrectOption = correctAnswer + randomOffset;
     if (incorrectOption !== correctAnswer && incorrectOption >= 0) {
       options.add(incorrectOption);
@@ -105,11 +93,15 @@ export function QuizGame() {
     return (searchParams.get('topic') as Topic) || 'addition';
   }, [searchParams]);
 
+  const grade = useMemo(() => {
+    return parseInt(searchParams.get('class') || '1', 10);
+  }, [searchParams]);
+
   const fetchNewQuestion = useCallback(() => {
     setStatus('loading');
     setShowConfetti(false);
     try {
-      const newQuestion = generateLocalQuestion(topic);
+      const newQuestion = generateLocalQuestion(topic, grade);
       setQuestion(newQuestion);
       setStatus('playing');
     } catch (error) {
@@ -120,7 +112,7 @@ export function QuizGame() {
       });
       setStatus('error');
     }
-  }, [topic, toast]);
+  }, [topic, grade, toast]);
 
   useEffect(() => {
     fetchNewQuestion();
