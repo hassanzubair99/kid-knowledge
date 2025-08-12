@@ -38,14 +38,14 @@ export default function LetterColoringPage() {
   
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
-      <header className="w-full flex items-center justify-between mb-8">
+      <header className="w-full flex items-center justify-between mb-8 max-w-4xl">
         <Button onClick={handlePrevious} variant="outline" size="icon" className="h-12 w-12 rounded-full">
           <ArrowLeft className="w-6 h-6" />
         </Button>
         <h1 className="text-4xl md:text-5xl font-bold text-foreground text-center flex-1">
           Color The Letter: {letter}
         </h1>
-        <div className="w-auto flex justify-end">
+        <div className="w-auto flex justify-end min-w-[84px]">
           {currentIndex < alphabet.length - 1 ? (
             <Button onClick={handleNext} size="icon" className="h-12 w-12 rounded-full">
               <ArrowRight className="w-6 h-6" />
