@@ -26,3 +26,5 @@ export const alphabetSvgs = {
     Y: '<g transform="translate(100, 25) scale(1.2)"><circle cx="12" cy="12" r="10" data-fillable="true" stroke="black" stroke-width="1" fill="transparent"/><path d="M12 2v20" stroke="black" stroke-width="1" fill="transparent"/></g>', // Yo-yo
     Z: '<g transform="translate(100, 25) scale(1.2)"><path d="M4 4h16v2H4zM4 18h16v2H4zM20 4l-16 16m16 0L4 4" stroke="black" stroke-width="1"/><path d="M6 6h12v12H6z" data-fillable="true" stroke="black" stroke-width="1" fill="transparent" /></g>', // Zebra
 };
+
+    
