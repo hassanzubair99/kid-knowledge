@@ -32,22 +32,22 @@ export default function NumberColoringPage() {
   const svgContent = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.2)"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="160" font-family="sans-serif" stroke="black" stroke-width="2" fill="transparent" data-fillable="true">${number}</text></g></svg>`;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
-       <header className="w-full flex items-center justify-between mb-8">
-        <Button onClick={handlePrevious} variant="outline" size="icon" className="h-12 w-12 rounded-full">
-            <ArrowLeft className="w-6 h-6" />
+    <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
+       <header className="w-full grid grid-cols-[auto_1fr_auto] items-center gap-4 mb-4 sm:mb-8">
+        <Button onClick={handlePrevious} variant="outline" size="icon" className="h-10 w-10 sm:h-12 sm:w-12 rounded-full">
+            <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" />
         </Button>
-        <h1 className="text-4xl md:text-5xl font-bold text-foreground text-center flex-1">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-foreground text-center flex-1 truncate">
           Color The Number: {number}
         </h1>
-        <div className="w-auto flex justify-end">
+        <div className="flex justify-end">
           {number < MAX_NUMBER ? (
-            <Button onClick={handleNext} size="icon" className="h-12 w-12 rounded-full">
-              <ArrowRight className="w-6 h-6" />
+            <Button onClick={handleNext} size="icon" className="h-10 w-10 sm:h-12 sm:w-12 rounded-full">
+              <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </Button>
           ) : (
              <Link href="/" passHref>
-                <Button variant="outline" className="h-12 rounded-full">
+                <Button variant="outline" className="h-10 sm:h-12 rounded-full text-sm sm:text-base px-3 sm:px-4">
                     Finish
                 </Button>
             </Link>
@@ -55,7 +55,7 @@ export default function NumberColoringPage() {
         </div>
       </header>
 
-      <main className="w-full flex-grow flex items-center justify-center">
+      <main className="w-full flex-grow flex flex-col items-center justify-center">
         <div className="w-full max-w-lg">
           <ColoringPage svgContent={svgContent} />
         </div>

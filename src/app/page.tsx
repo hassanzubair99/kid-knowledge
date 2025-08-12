@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, Triangle, Club, Spade, Diamond } from 'lucide-react';
+import { Calculator, Palette, Hash, CaseSensitive, ArrowRight } from 'lucide-react';
 
 const activities = [
   {
@@ -34,25 +34,25 @@ export default function Home() {
   return (
     <main className="flex flex-col items-center p-4 sm:p-6 md:p-8 min-h-screen bg-background text-foreground">
       <div className="w-full max-w-7xl mx-auto">
-        <header className="text-center py-12 md:py-16">
-          <div className="inline-block p-4 bg-primary/10 rounded-full mb-6">
-            <div className="inline-flex p-5 bg-primary/20 rounded-full text-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.084a1 1 0 0 0 0 1.838l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 6 0 0 0 12 0v-3.5"/></svg>
+        <header className="text-center py-8 sm:py-12 md:py-16">
+          <div className="inline-block p-4 bg-primary/10 rounded-full mb-4 sm:mb-6">
+            <div className="inline-flex p-4 sm:p-5 bg-primary/20 rounded-full text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap h-10 w-10 sm:h-12 sm:w-12 md:h-16 md:w-16"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.084a1 1 0 0 0 0 1.838l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 6 0 0 0 12 0v-3.5"/></svg>
             </div>
           </div>
-          <h1 className="text-5xl md:text-7xl font-extrabold text-primary tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-primary tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
             Learning Universe
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mt-4 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground mt-4 max-w-3xl mx-auto">
             An engaging platform for kids to explore math, colors, and the alphabet in a fun, interactive way.
           </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {activities.map((activity, index) => (
             <Link href={activity.href} key={activity.title} className="group">
               <Card className={`h-full bg-card border-2 border-border/20 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col ${index < 2 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
-                <div className="flex-shrink-0 p-6 lg:p-8 flex items-center justify-center bg-primary/5 rounded-t-lg lg:rounded-none lg:rounded-l-lg">
+                <div className={`flex-shrink-0 p-6 lg:p-8 flex items-center justify-center bg-primary/5 rounded-t-lg lg:rounded-none ${index < 2 ? 'lg:rounded-l-lg' : 'lg:rounded-r-lg'}`}>
                    <div className="p-4 rounded-full bg-primary/10 text-primary">
                     {activity.icon}
                   </div>

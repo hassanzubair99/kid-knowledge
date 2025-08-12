@@ -30,15 +30,15 @@ export default function QuizSetupPage() {
             </Button>
         </Link>
       </div>
-      <Card className="w-full max-w-lg">
-        <CardHeader className="text-center">
-          <CardTitle className="text-4xl">Math Quiz</CardTitle>
-          <CardDescription className="text-lg text-muted-foreground pt-1">
+      <Card className="w-full max-w-md">
+        <CardHeader className="text-center space-y-2">
+          <CardTitle className="text-3xl sm:text-4xl">Math Quiz</CardTitle>
+          <CardDescription className="text-base sm:text-lg text-muted-foreground pt-1">
             Configure your quiz and start learning!
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-4 sm:space-y-6">
             <div className="space-y-2">
               <Label htmlFor="grade" className="text-base">Grade Level</Label>
               <Input
@@ -48,13 +48,13 @@ export default function QuizSetupPage() {
                 onChange={(e) => setGradeLevel(e.target.value)}
                 min="1"
                 max="8"
-                className="text-base h-12"
+                className="text-base h-11 sm:h-12"
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="topic" className="text-base">Topic</Label>
               <Select value={topic} onValueChange={setTopic}>
-                <SelectTrigger id="topic" className="text-base h-12">
+                <SelectTrigger id="topic" className="text-base h-11 sm:h-12">
                   <SelectValue placeholder="Select topic" />
                 </SelectTrigger>
                 <SelectContent>
@@ -68,7 +68,7 @@ export default function QuizSetupPage() {
             <div className="space-y-2">
               <Label htmlFor="difficulty" className="text-base">Difficulty</Label>
               <Select value={difficulty} onValueChange={setDifficulty}>
-                <SelectTrigger id="difficulty" className="text-base h-12">
+                <SelectTrigger id="difficulty" className="text-base h-11 sm:h-12">
                   <SelectValue placeholder="Select difficulty" />
                 </SelectTrigger>
                 <SelectContent>
@@ -80,7 +80,7 @@ export default function QuizSetupPage() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" className="w-full h-14 text-lg">
+            <Button type="submit" className="w-full h-12 sm:h-14 text-lg">
               Start Quiz
             </Button>
           </CardFooter>

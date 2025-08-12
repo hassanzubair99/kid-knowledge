@@ -50,22 +50,22 @@ export default function ShapeColoringPage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
-       <header className="w-full flex items-center justify-between mb-8">
-        <Button onClick={handlePrevious} variant="outline" size="icon" className="h-12 w-12 rounded-full">
-            <ArrowLeft className="w-6 h-6" />
+    <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
+       <header className="w-full grid grid-cols-[auto_1fr_auto] items-center gap-4 mb-4 sm:mb-8">
+        <Button onClick={handlePrevious} variant="outline" size="icon" className="h-10 w-10 sm:h-12 sm:w-12 rounded-full">
+            <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" />
         </Button>
-        <h1 className="text-4xl md:text-5xl font-bold text-foreground text-center flex-1 capitalize">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-foreground text-center flex-1 capitalize truncate">
           Color the {shape}
         </h1>
-        <div className="w-auto flex justify-end">
+        <div className="flex justify-end">
             {currentIndex < shapeOrder.length - 1 ? (
-                <Button onClick={handleNext} size="icon" className="h-12 w-12 rounded-full">
-                <ArrowRight className="w-6 h-6" />
+                <Button onClick={handleNext} size="icon" className="h-10 w-10 sm:h-12 sm:w-12 rounded-full">
+                  <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
                 </Button>
             ) : (
                 <Link href="/coloring" passHref>
-                    <Button variant="outline" className="h-12 rounded-full">
+                    <Button variant="outline" className="h-10 sm:h-12 rounded-full text-sm sm:text-base px-3 sm:px-4">
                         Finish
                     </Button>
                 </Link>
@@ -73,7 +73,7 @@ export default function ShapeColoringPage() {
         </div>
       </header>
 
-      <main className="w-full flex-grow flex items-center justify-center">
+      <main className="w-full flex-grow flex flex-col items-center justify-center">
         <div className="w-full max-w-lg">
           <ColoringPage svgContent={svgContent} />
         </div>

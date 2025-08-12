@@ -38,21 +38,21 @@ export default function LetterColoringPage() {
   
   return (
     <main className="flex flex-col h-screen p-4 sm:p-6 md:p-8 w-full">
-      <header className="w-full flex items-center justify-between mb-8 flex-shrink-0">
-        <Button onClick={handlePrevious} variant="outline" size="icon" className="h-12 w-12 rounded-full">
-          <ArrowLeft className="w-6 h-6" />
+      <header className="w-full grid grid-cols-[auto_1fr_auto] items-center gap-4 mb-4 sm:mb-8 flex-shrink-0">
+        <Button onClick={handlePrevious} variant="outline" size="icon" className="h-10 w-10 sm:h-12 sm:w-12 rounded-full">
+          <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" />
         </Button>
-        <h1 className="text-4xl md:text-5xl font-bold text-foreground text-center flex-1">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-foreground text-center flex-1 truncate">
           Color The Letter: {letter}
         </h1>
-        <div className="w-auto flex justify-end min-w-[84px]">
+        <div className="flex justify-end">
           {currentIndex < alphabet.length - 1 ? (
-            <Button onClick={handleNext} size="icon" className="h-12 w-12 rounded-full">
-              <ArrowRight className="w-6 h-6" />
+            <Button onClick={handleNext} size="icon" className="h-10 w-10 sm:h-12 sm:w-12 rounded-full">
+              <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </Button>
           ) : (
             <Link href="/" passHref>
-              <Button variant="outline" className="h-12 rounded-full">
+              <Button variant="outline" className="h-10 sm:h-12 rounded-full text-sm sm:text-base px-3 sm:px-4">
                 Finish
               </Button>
             </Link>
@@ -61,7 +61,7 @@ export default function LetterColoringPage() {
       </header>
 
       <div className="flex-grow flex flex-col items-center justify-center">
-        <div className="w-full max-w-2xl">
+        <div className="w-full max-w-lg">
             <ColoringPage svgContent={letterSvg} />
         </div>
       </div>
