@@ -19,10 +19,25 @@ interface Question {
   options: number[];
 }
 
-function generateLocalQuestion(topic: Topic, grade: number): Question {
+function generateLocalQuestion(topic: Topic, grade: number | string): Question {
   let num1: number, num2: number, answer: number;
 
-  const getRange = (base: number, multiplier: number) => Math.floor(Math.pow(base, grade) * multiplier);
+  const getGradeNumber = (grade: number | string): number => {
+    if (typeof grade === 'string') {
+      if (grade.toLowerCase() === 'kg1') return 0;
+      return parseInt(grade, 10);
+    }
+    return grade;
+  }
+  
+  const gradeNum = getGradeNumber(grade);
+
+  const getRange = (base: number, multiplier: number) => {
+    if (gradeNum === 0) { // KG1
+      return base / 2;
+    }
+    return Math.floor(Math.pow(base, gradeNum) * multiplier);
+  }
 
   switch (topic) {
     case 'addition':
@@ -40,12 +55,13 @@ function generateLocalQuestion(topic: Topic, grade: number): Question {
 
     case 'multiplication':
       num1 = Math.floor(Math.random() * getRange(5, 2)) + 1;
-      num2 = Math.floor(Math.random() * (grade < 3 ? 10 : getRange(4,2))) + 1;
+      num2 = Math.floor(Math.random() * (gradeNum < 3 ? 10 : getRange(4,2))) + 1;
       answer = num1 * num2;
       return { question: `${num1} × ${num2} = ?`, answer, options: generateOptions(answer) };
 
     case 'division':
       num2 = Math.floor(Math.random() * (getRange(3,2) - 1)) + 2; // Divisor
+      if (num2 === 0) num2 = 1;
       answer = Math.floor(Math.random() * (getRange(3,2) - 1)) + 2; // Result
       num1 = num2 * answer; // Dividend
       return { question: `${num1} ÷ ${num2} = ?`, answer, options: generateOptions(answer) };
@@ -94,7 +110,7 @@ export function QuizGame() {
   }, [searchParams]);
 
   const grade = useMemo(() => {
-    return parseInt(searchParams.get('class') || '1', 10);
+    return searchParams.get('class') || 'kg1';
   }, [searchParams]);
 
   const fetchNewQuestion = useCallback(() => {

@@ -15,6 +15,7 @@ const topics = [
 ];
 
 const classes = [
+  { value: 'kg1', label: 'KG1' },
   { value: '1', label: 'Class 1' },
   { value: '2', label: 'Class 2' },
   { value: '3', label: 'Class 3' },
@@ -24,10 +25,10 @@ const classes = [
 
 export default function QuizTopicSelectionPage() {
   const [selectedClasses, setSelectedClasses] = useState<{ [key: string]: string }>({
-    addition: '1',
-    subtraction: '1',
-    multiplication: '1',
-    division: '1',
+    addition: 'kg1',
+    subtraction: 'kg1',
+    multiplication: 'kg1',
+    division: 'kg1',
   });
 
   const handleClassChange = (topicName: string, value: string) => {
