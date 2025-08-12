@@ -4,7 +4,7 @@ const numbers = Array.from({ length: 30 }, (_, i) => {
   const num = i + 1;
   return {
     id: `number-${num}`,
-    component: <span className="text-7xl font-bold">{num}</span>,
+    component: <span>{num}</span>,
   };
 });
 

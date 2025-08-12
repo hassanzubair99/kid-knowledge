@@ -20,7 +20,7 @@ type ColoringCanvasProps = {
 };
 
 export function ColoringCanvas({ title, items, itemType, children }: ColoringCanvasProps) {
-  const [selectedColor, setSelectedColor] = useState('#FF4500');
+  const [selectedColor, setSelectedColor] = useState('#8B5CF6'); // Default to a violet color from the new palette
   const [fills, setFills] = useState<Record<string, string>>({});
 
   const handleItemClick = (id: string) => {
@@ -34,14 +34,14 @@ export function ColoringCanvas({ title, items, itemType, children }: ColoringCan
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
       <header className="w-full max-w-6xl flex items-center justify-between mb-8">
         <Link href="/" passHref>
-          <Button variant="ghost" size="icon" className="h-14 w-14 bg-white/30 hover:bg-white/50 rounded-full">
-            <ArrowLeft className="w-8 h-8 text-white" />
+          <Button variant="outline" size="icon" className="h-12 w-12 rounded-full">
+            <ArrowLeft className="w-6 h-6" />
           </Button>
         </Link>
-        <h1 className="text-5xl md:text-7xl font-bold text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)] text-center flex-1">
+        <h1 className="text-4xl md:text-5xl font-bold text-foreground text-center flex-1">
           {title}
         </h1>
-        <div className="w-auto flex justify-end">{children || <div className="w-14" />}</div>
+        <div className="w-auto flex justify-end">{children || <div className="w-12" />}</div>
       </header>
 
       <div className="w-full max-w-5xl mb-8">
@@ -50,12 +50,14 @@ export function ColoringCanvas({ title, items, itemType, children }: ColoringCan
 
       <main className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 w-full max-w-6xl">
         {items.map((item) => {
-          const isFilled = fills[item.id];
+          const isFilled = !!fills[item.id];
+          const backgroundColor = fills[item.id] || 'hsl(var(--card))';
           let itemStyle: React.CSSProperties = {};
+          
           if (itemType === 'shape') {
-            itemStyle = { color: fills[item.id] || 'white' };
+            itemStyle = { color: fills[item.id] || 'hsl(var(--foreground))', backgroundColor: 'hsl(var(--card))' };
           } else if (itemType === 'number') {
-            itemStyle = { backgroundColor: fills[item.id] || 'white' };
+            itemStyle = { backgroundColor };
           }
           
           return (
@@ -63,13 +65,17 @@ export function ColoringCanvas({ title, items, itemType, children }: ColoringCan
               key={item.id}
               onClick={() => handleItemClick(item.id)}
               className={cn(
-                "flex items-center justify-center rounded-2xl aspect-square border-4 border-white shadow-lg transform transition-transform hover:scale-110 hover:-rotate-3 cursor-pointer overflow-hidden",
-                 itemType === 'shape' ? 'bg-white' : '',
-                 isFilled && itemType === 'number' ? 'text-white' : 'text-primary'
+                "flex items-center justify-center rounded-lg aspect-square border-2 border-border shadow-lg transform transition-all hover:scale-105 hover:-rotate-2 cursor-pointer overflow-hidden",
+                itemType === 'number' && 'text-2xl md:text-4xl font-bold',
+                isFilled && itemType === 'number' ? 'text-primary-foreground' : 'text-primary'
               )}
               style={itemStyle}
             >
-              {item.component}
+               <div
+                style={itemType === 'shape' ? {color: fills[item.id] || 'hsl(var(--foreground))' } : {}}
+              >
+                {item.component}
+              </div>
             </div>
           );
         })}

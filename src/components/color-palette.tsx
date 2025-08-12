@@ -3,15 +3,14 @@
 import { cn } from '@/lib/utils';
 
 const colors = [
-  '#FF4500', // Hot Orange
-  '#C0FF3E', // Electric Lime
-  '#1E90FF', // Dodger Blue
-  '#FFD700', // Gold
-  '#9400D3', // Dark Violet
-  '#FF69B4', // Hot Pink
-  '#32CD32', // Lime Green
-  '#FFFFFF', // White
-  '#000000', // Black
+  '#8B5CF6', // Vibrant Violet
+  '#06B6D4', // Bright Cyan
+  '#EC4899', // Vivid Pink
+  '#F59E0B', // Sunny Amber
+  '#10B981', // Emerald Green
+  '#EF4444', // Strong Red
+  '#F9FAFB', // Light Gray (for erasing)
+  '#111827', // Almost Black
 ];
 
 type ColorPaletteProps = {
@@ -21,14 +20,14 @@ type ColorPaletteProps = {
 
 export function ColorPalette({ selectedColor, onColorSelect }: ColorPaletteProps) {
   return (
-    <div className="flex flex-wrap justify-center gap-4 p-4 bg-white/50 rounded-full shadow-lg border-2 border-white">
+    <div className="flex flex-wrap justify-center gap-3 md:gap-4 p-4 bg-card rounded-xl shadow-lg border border-border">
       {colors.map((color) => (
         <button
           key={color}
           onClick={() => onColorSelect(color)}
           className={cn(
-            'w-12 h-12 md:w-16 md:h-16 rounded-full cursor-pointer transition-transform transform hover:scale-110 border-4',
-            selectedColor === color ? 'border-primary' : 'border-transparent'
+            'w-10 h-10 md:w-12 md:h-12 rounded-full cursor-pointer transition-transform transform hover:scale-110 ring-offset-background ring-offset-2 focus:outline-none focus:ring-2 focus:ring-primary',
+            selectedColor === color ? 'ring-2 ring-primary' : 'ring-2 ring-transparent'
           )}
           style={{ backgroundColor: color }}
           aria-label={`Select color ${color}`}

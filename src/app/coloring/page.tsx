@@ -2,10 +2,10 @@ import { ColoringCanvas } from '@/components/coloring-canvas';
 import { Circle, Square, Star, Heart } from 'lucide-react';
 
 const shapes = [
-  { id: 'shape-1', component: <Circle size={128} strokeWidth={1} /> },
-  { id: 'shape-2', component: <Square size={128} strokeWidth={1} /> },
-  { id: 'shape-3', component: <Star size={128} strokeWidth={1} /> },
-  { id: 'shape-4', component: <Heart size={128} strokeWidth={1} /> },
+  { id: 'shape-1', component: <Circle size={64} strokeWidth={2} /> },
+  { id: 'shape-2', component: <Square size={64} strokeWidth={2} /> },
+  { id: 'shape-3', component: <Star size={64} strokeWidth={2} /> },
+  { id: 'shape-4', component: <Heart size={64} strokeWidth={2} /> },
 ];
 
 export default function ShapeColoringPage() {

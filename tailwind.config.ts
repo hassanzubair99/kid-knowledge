@@ -1,4 +1,5 @@
 import type {Config} from 'tailwindcss';
+import {fontFamily} from 'tailwindcss/defaultTheme';
 
 export default {
   darkMode: ['class'],
@@ -10,8 +11,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['"Bubblegum Sans"', 'cursive'],
-        headline: ['"Bubblegum Sans"', 'cursive'],
+        sans: ['var(--font-inter)', ...fontFamily.sans],
         code: ['monospace'],
       },
       colors: {

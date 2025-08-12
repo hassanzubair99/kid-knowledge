@@ -77,11 +77,11 @@ export function QuizGame() {
 
   if (status === 'error') {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen text-center text-white p-4">
+      <div className="flex flex-col items-center justify-center min-h-screen text-center p-4">
         <XCircle className="w-24 h-24 text-destructive mb-4" />
-        <h2 className="text-5xl font-bold mb-2">Oops!</h2>
-        <p className="text-2xl mb-6">We couldn't load a question for you.</p>
-        <Button onClick={fetchNewQuestion} className="h-16 text-2xl">Try Again</Button>
+        <h2 className="text-4xl font-bold mb-2">Oops!</h2>
+        <p className="text-xl mb-6 text-muted-foreground">We couldn't load a question for you.</p>
+        <Button onClick={fetchNewQuestion} className="h-12 text-base">Try Again</Button>
       </div>
     );
   }
@@ -90,23 +90,23 @@ export function QuizGame() {
     <>
       <div className="relative flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8">
         <div className="absolute top-4 left-4">
-            <Button variant="ghost" size="icon" onClick={() => router.push('/quiz')} className="h-14 w-14 bg-white/30 hover:bg-white/50 rounded-full">
-              <ArrowLeft className="w-8 h-8 text-white" />
+            <Button variant="outline" size="icon" onClick={() => router.push('/quiz')} className="h-12 w-12 rounded-full">
+              <ArrowLeft className="w-6 h-6" />
             </Button>
         </div>
-        <div className="absolute top-4 right-4 bg-white/50 text-primary font-bold px-6 py-3 rounded-full text-3xl shadow-lg">
+        <div className="absolute top-4 right-4 bg-card text-card-foreground font-bold px-5 py-3 rounded-full text-xl shadow-lg border">
           Score: {score}
         </div>
         
         {showConfetti && <Confetti />}
 
-        <Card className="w-full max-w-3xl text-center border-4 border-white shadow-2xl bg-white/80 backdrop-blur-sm">
+        <Card className="w-full max-w-3xl text-center">
           <CardHeader>
-            <CardTitle className="text-4xl md:text-5xl lg:text-6xl text-primary break-words">
+            <CardTitle className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground break-words">
               {question?.question}
             </CardTitle>
-            <CardDescription className="text-xl md:text-2xl text-primary/80 mt-2">
-              Select the correct answer below!
+            <CardDescription className="text-lg md:text-xl text-muted-foreground pt-2">
+              Select the correct answer below.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -116,7 +116,9 @@ export function QuizGame() {
                   key={index}
                   onClick={() => handleAnswer(option)}
                   disabled={status !== 'playing'}
-                  className="h-24 text-4xl w-full transform transition-transform hover:scale-105"
+                  variant={selectedAnswer === option ? (isCorrect ? 'default' : 'destructive') : 'secondary'}
+                  size="lg"
+                  className="h-20 text-3xl w-full transform transition-transform hover:scale-105"
                 >
                   {option}
                 </Button>
@@ -126,27 +128,27 @@ export function QuizGame() {
         </Card>
 
         <AlertDialog open={status === 'answered'}>
-          <AlertDialogContent className="text-center border-4 border-white shadow-2xl">
+          <AlertDialogContent className="text-center">
             <AlertDialogHeader>
               {isCorrect ? (
                 <>
-                  <PartyPopper className="w-24 h-24 text-accent mx-auto" />
-                  <AlertDialogTitle className="text-5xl text-accent">Correct!</AlertDialogTitle>
-                  <AlertDialogDescription className="text-2xl">
+                  <PartyPopper className="w-20 h-20 text-accent mx-auto" />
+                  <AlertDialogTitle className="text-4xl text-foreground">Correct!</AlertDialogTitle>
+                  <AlertDialogDescription className="text-lg text-muted-foreground">
                     Awesome job! You earned 10 points!
                   </AlertDialogDescription>
                 </>
               ) : (
                 <>
-                  <XCircle className="w-24 h-24 text-destructive mx-auto" />
-                  <AlertDialogTitle className="text-5xl text-destructive">Nice Try!</AlertDialogTitle>
-                  <AlertDialogDescription className="text-2xl">
+                  <XCircle className="w-20 h-20 text-destructive mx-auto" />
+                  <AlertDialogTitle className="text-4xl text-foreground">Nice Try!</AlertDialogTitle>
+                  <AlertDialogDescription className="text-lg text-muted-foreground">
                     The correct answer was {question?.answer}. Keep going!
                   </AlertDialogDescription>
                 </>
               )}
             </AlertDialogHeader>
-            <AlertDialogAction onClick={handleNextQuestion} className="h-14 w-full text-2xl mt-4">
+            <AlertDialogAction onClick={handleNextQuestion} className="h-12 w-full text-lg mt-4">
               Next Question
             </AlertDialogAction>
           </AlertDialogContent>
@@ -160,12 +162,12 @@ function QuizGameSkeleton() {
     return (
         <div className="flex flex-col items-center justify-center min-h-screen p-4">
             <div className="w-full max-w-3xl space-y-8">
-                <Skeleton className="h-40 w-full bg-white/50 rounded-2xl" />
+                <Skeleton className="h-40 w-full rounded-lg" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <Skeleton className="h-24 w-full bg-white/50 rounded-2xl" />
-                    <Skeleton className="h-24 w-full bg-white/50 rounded-2xl" />
-                    <Skeleton className="h-24 w-full bg-white/50 rounded-2xl" />
-                    <Skeleton className="h-24 w-full bg-white/50 rounded-2xl" />
+                    <Skeleton className="h-24 w-full rounded-lg" />
+                    <Skeleton className="h-24 w-full rounded-lg" />
+                    <Skeleton className="h-24 w-full rounded-lg" />
+                    <Skeleton className="h-24 w-full rounded-lg" />
                 </div>
             </div>
         </div>

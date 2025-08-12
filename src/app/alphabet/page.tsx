@@ -14,7 +14,7 @@ export default function AlphabetPage() {
     return {
       id: `letter-${letter}`,
       component: (
-        <span className="text-7xl font-bold">{letterToShow}</span>
+        <span>{letterToShow}</span>
       ),
     };
   });
@@ -25,15 +25,14 @@ export default function AlphabetPage() {
       items={letters}
       itemType="number"
     >
-        <div className="flex items-center space-x-4 p-3 bg-white/30 rounded-full">
-          <Label htmlFor="case-switch" className="text-2xl text-white font-bold">
+        <div className="flex items-center space-x-2 p-2 bg-card border rounded-full">
+          <Label htmlFor="case-switch" className="text-lg font-medium px-2">
             Aa
           </Label>
           <Switch
             id="case-switch"
             checked={isLowercase}
             onCheckedChange={setIsLowercase}
-            className="data-[state=checked]:bg-primary"
           />
         </div>
     </ColoringCanvas>

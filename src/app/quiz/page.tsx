@@ -25,22 +25,22 @@ export default function QuizSetupPage() {
     <div className="flex flex-col items-center justify-center min-h-screen p-4">
       <div className="absolute top-4 left-4">
         <Link href="/" passHref>
-            <Button variant="ghost" size="icon" className="h-14 w-14 bg-white/30 hover:bg-white/50 rounded-full">
-              <ArrowLeft className="w-8 h-8 text-white" />
+            <Button variant="outline" size="icon" className="h-12 w-12 rounded-full">
+              <ArrowLeft className="w-6 h-6" />
             </Button>
         </Link>
       </div>
-      <Card className="w-full max-w-lg border-4 border-white shadow-2xl">
+      <Card className="w-full max-w-lg">
         <CardHeader className="text-center">
-          <CardTitle className="text-5xl">Math Quiz!</CardTitle>
-          <CardDescription className="text-xl">
-            Choose your challenge
+          <CardTitle className="text-4xl">Math Quiz</CardTitle>
+          <CardDescription className="text-lg text-muted-foreground pt-1">
+            Configure your quiz and start learning!
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="grade" className="text-2xl">Grade Level</Label>
+              <Label htmlFor="grade" className="text-base">Grade Level</Label>
               <Input
                 id="grade"
                 type="number"
@@ -48,39 +48,39 @@ export default function QuizSetupPage() {
                 onChange={(e) => setGradeLevel(e.target.value)}
                 min="1"
                 max="8"
-                className="text-2xl h-14"
+                className="text-base h-12"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="topic" className="text-2xl">Topic</Label>
+              <Label htmlFor="topic" className="text-base">Topic</Label>
               <Select value={topic} onValueChange={setTopic}>
-                <SelectTrigger id="topic" className="text-2xl h-14">
+                <SelectTrigger id="topic" className="text-base h-12">
                   <SelectValue placeholder="Select topic" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="addition" className="text-xl">Addition</SelectItem>
-                  <SelectItem value="subtraction" className="text-xl">Subtraction</SelectItem>
-                  <SelectItem value="multiplication" className="text-xl">Multiplication</SelectItem>
-                  <SelectItem value="division" className="text-xl">Division</SelectItem>
+                  <SelectItem value="addition">Addition</SelectItem>
+                  <SelectItem value="subtraction">Subtraction</SelectItem>
+                  <SelectItem value="multiplication">Multiplication</SelectItem>
+                  <SelectItem value="division">Division</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="difficulty" className="text-2xl">Difficulty</Label>
+              <Label htmlFor="difficulty" className="text-base">Difficulty</Label>
               <Select value={difficulty} onValueChange={setDifficulty}>
-                <SelectTrigger id="difficulty" className="text-2xl h-14">
+                <SelectTrigger id="difficulty" className="text-base h-12">
                   <SelectValue placeholder="Select difficulty" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="easy" className="text-xl">Easy</SelectItem>
-                  <SelectItem value="medium" className="text-xl">Medium</SelectItem>
-                  <SelectItem value="hard" className="text-xl">Hard</SelectItem>
+                  <SelectItem value="easy">Easy</SelectItem>
+                  <SelectItem value="medium">Medium</SelectItem>
+                  <SelectItem value="hard">Hard</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" className="w-full h-16 text-3xl">
+            <Button type="submit" className="w-full h-14 text-lg">
               Start Quiz
             </Button>
           </CardFooter>
