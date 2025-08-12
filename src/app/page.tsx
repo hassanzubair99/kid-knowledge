@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calculator, Palette, Hash, CaseSensitive, ArrowRight } from 'lucide-react';
+import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, Triangle, Club, Spade, Diamond } from 'lucide-react';
 
 const activities = [
   {
@@ -13,19 +13,19 @@ const activities = [
   {
     title: 'Shape Coloring',
     description: 'Unleash your creativity with colorful shapes.',
-    href: '/coloring',
+    href: '/coloring/circle',
     icon: <Palette className="w-8 h-8" />,
   },
   {
     title: 'Number Coloring',
     description: 'Learn numbers by coloring them in.',
-    href: '/number-coloring',
+    href: '/number-coloring/1',
     icon: <Hash className="w-8 h-8" />,
   },
   {
     title: 'Alphabet Fun',
     description: 'Master the ABCs in a playful way.',
-    href: '/alphabet',
+    href: '/alphabet/a',
     icon: <CaseSensitive className="w-8 h-8" />,
   },
 ];
@@ -35,7 +35,12 @@ export default function Home() {
     <main className="flex flex-col items-center p-4 sm:p-6 md:p-8 min-h-screen bg-background text-foreground">
       <div className="w-full max-w-7xl mx-auto">
         <header className="text-center py-12 md:py-16">
-          <h1 className="text-5xl md:text-7xl font-extrabold text-primary tracking-tighter">
+          <div className="inline-block p-4 bg-primary/10 rounded-full mb-6">
+            <div className="inline-flex p-5 bg-primary/20 rounded-full text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.084a1 1 0 0 0 0 1.838l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 6 0 0 0 12 0v-3.5"/></svg>
+            </div>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-extrabold text-primary tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
             Learning Universe
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mt-4 max-w-3xl mx-auto">
@@ -43,25 +48,31 @@ export default function Home() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {activities.map((activity) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {activities.map((activity, index) => (
             <Link href={activity.href} key={activity.title} className="group">
-              <Card className="h-full bg-card border-2 border-transparent transition-all duration-300 hover:border-primary hover:shadow-2xl hover:-translate-y-1">
-                <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
-                  <div className="p-3 rounded-full bg-primary/10 text-primary">
+              <Card className={`h-full bg-card border-2 border-border/20 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col ${index < 2 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
+                <div className="flex-shrink-0 p-6 lg:p-8 flex items-center justify-center bg-primary/5 rounded-t-lg lg:rounded-none lg:rounded-l-lg">
+                   <div className="p-4 rounded-full bg-primary/10 text-primary">
                     {activity.icon}
                   </div>
-                  <CardTitle className="text-xl font-bold">{activity.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-base text-muted-foreground mb-4">
-                    {activity.description}
-                  </CardDescription>
-                  <Button variant="ghost" className="w-full justify-start p-0 h-auto text-sm text-primary group-hover:underline">
-                    Start Learning
-                    <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-                  </Button>
-                </CardContent>
+                </div>
+                <div className="flex flex-col flex-grow">
+                  <CardHeader className="space-y-0 pb-2">
+                    <CardTitle className="text-2xl font-bold">{activity.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <CardDescription className="text-base text-muted-foreground mb-4">
+                      {activity.description}
+                    </CardDescription>
+                  </CardContent>
+                  <CardContent>
+                     <Button variant="ghost" className="w-full justify-start p-0 h-auto text-base text-primary group-hover:underline font-semibold">
+                      Start Learning
+                      <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+                    </Button>
+                  </CardContent>
+                </div>
               </Card>
             </Link>
           ))}
