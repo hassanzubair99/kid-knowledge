@@ -14,9 +14,8 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
   const [fills, setFills] = useState<Record<string, string>>({});
   const svgContainerRef = useRef<HTMLDivElement>(null);
   const [internalSvgContent, setInternalSvgContent] = useState('');
-  
-  // Assign unique IDs to fillable elements
-  const getProcessedSvg = useCallback((svgString: string) => {
+
+  const getProcessedSvg = useCallback((svgString: string, currentFills: Record<string, string>) => {
     if (typeof window === 'undefined') {
       return ''; // Don't run on server
     }
@@ -28,10 +27,9 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
       const id = `fillable-${index}`;
       element.setAttribute('id', id);
 
-      const existingFill = element.getAttribute('fill');
-      if (!existingFill || existingFill === 'transparent') {
-        element.setAttribute('fill', 'transparent');
-      }
+      // Apply color from fills state or default to transparent
+      const fillColor = currentFills[id] || 'transparent';
+      element.setAttribute('fill', fillColor);
       
       if (!element.getAttribute('stroke')) {
         element.setAttribute('stroke', 'black');
@@ -44,29 +42,20 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
   }, []);
 
   useEffect(() => {
-    setInternalSvgContent(getProcessedSvg(svgContent));
-    setFills({});
+    // When svgContent changes (e.g., new shape), reset everything
+    const initialFills = {};
+    setFills(initialFills);
+    setInternalSvgContent(getProcessedSvg(svgContent, initialFills));
   }, [svgContent, getProcessedSvg]);
-  
-  useEffect(() => {
-    const container = svgContainerRef.current;
-    if (container) {
-      Object.entries(fills).forEach(([id, color]) => {
-        const el = container.querySelector(`#${id}`);
-        if (el) {
-          (el as SVGElement).setAttribute('fill', color);
-        }
-      });
-    }
-  }, [fills]);
 
+  useEffect(() => {
+    // When fills state changes, re-process the SVG to apply the new colors
+    // This is the key to persisting colors across re-renders
+    setInternalSvgContent(getProcessedSvg(svgContent, fills));
+  }, [fills, svgContent, getProcessedSvg]);
 
   const handleColorClick = (event: React.MouseEvent<HTMLDivElement>) => {
     let target = event.target as SVGElement;
-    
-    if (target.tagName === 'svg') {
-      return;
-    }
     
     // Find the closest parent that is fillable
     const fillableParent = target.closest<SVGElement>('[data-fillable="true"]');
@@ -79,22 +68,11 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
         ...prevFills,
         [target.id]: selectedColor
       }));
-       target.setAttribute('fill', selectedColor);
     }
   };
   
   const clearColors = () => {
-    const newFills: Record<string, string> = {};
-     if (svgContainerRef.current) {
-        const paths = svgContainerRef.current.querySelectorAll<SVGElement>('[data-fillable="true"]');
-        paths.forEach(path => {
-            if (path.id) {
-               newFills[path.id] = 'transparent';
-            }
-            path.setAttribute('fill', 'transparent');
-        });
-    }
-    setFills(newFills);
+    setFills({});
   }
 
   const setEraser = () => {
