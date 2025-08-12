@@ -1,4 +1,4 @@
-export const HouseSvg = `<svg width="800" height="600" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+export const HouseSvg = `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
   <!-- Sky -->
   <path d="M0 0 H200 V90 H0 Z" data-fillable="true" />
   

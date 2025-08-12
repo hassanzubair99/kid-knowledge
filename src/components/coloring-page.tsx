@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { ColorPalette } from './color-palette';
 import { Button } from './ui/button';
 import { Eraser, Trash2 } from 'lucide-react';
@@ -11,15 +11,19 @@ interface ColoringPageProps {
 
 export function ColoringPage({ svgContent }: ColoringPageProps) {
   const [selectedColor, setSelectedColor] = useState('#8B5CF6');
+  const [fills, setFills] = useState<Record<string, string>>({});
   const svgContainerRef = useRef<HTMLDivElement>(null);
-  const [internalSvgContent, setInternalSvgContent] = useState(svgContent);
-
-  useEffect(() => {
+  
+  // Assign unique IDs to fillable elements
+  const getProcessedSvg = useCallback((svgString: string) => {
     const parser = new DOMParser();
-    const svgDoc = parser.parseFromString(svgContent, "image/svg+xml");
+    const svgDoc = parser.parseFromString(svgString, "image/svg+xml");
     const elements = svgDoc.querySelectorAll('[data-fillable="true"]');
-    elements.forEach(el => {
+    elements.forEach((el, index) => {
       const element = el as SVGElement;
+      const id = `fillable-${index}`;
+      element.setAttribute('id', id);
+
       if (!element.getAttribute('fill')) {
         element.setAttribute('fill', 'transparent');
       }
@@ -30,30 +34,54 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
         element.setAttribute('stroke-width', '1');
       }
     });
-    setInternalSvgContent(new XMLSerializer().serializeToString(svgDoc.documentElement));
-  }, [svgContent]);
+    return new XMLSerializer().serializeToString(svgDoc.documentElement);
+  }, []);
+
+  const [internalSvgContent, setInternalSvgContent] = useState(() => getProcessedSvg(svgContent));
+  
+  useEffect(() => {
+    setInternalSvgContent(getProcessedSvg(svgContent));
+    setFills({});
+  }, [svgContent, getProcessedSvg]);
+  
+  useEffect(() => {
+    const container = svgContainerRef.current;
+    if (container) {
+      Object.entries(fills).forEach(([id, color]) => {
+        const el = container.querySelector(`#${id}`);
+        if (el) {
+          (el as SVGElement).setAttribute('fill', color);
+        }
+      });
+    }
+  }, [fills]);
+
 
   const handleColorClick = (event: React.MouseEvent<HTMLDivElement>) => {
     let target = event.target as SVGElement;
-
+    
     if (target.tagName === 'svg') {
       return;
     }
     
-    // If we clicked inside a group, find the fillable parent
     if (!target.dataset.fillable) {
-      const parent = target.closest('[data-fillable="true"]');
+      const parent = target.closest<SVGElement>('[data-fillable="true"]');
       if (parent) {
-        target = parent as SVGElement;
+        target = parent;
       }
     }
     
-    if (target.dataset.fillable === 'true') {
-      target.setAttribute('fill', selectedColor);
+    if (target.dataset.fillable === 'true' && target.id) {
+      setFills(prevFills => ({
+        ...prevFills,
+        [target.id]: selectedColor
+      }));
+       target.setAttribute('fill', selectedColor);
     }
   };
   
   const clearColors = () => {
+    setFills({});
     if (svgContainerRef.current) {
         const paths = svgContainerRef.current.querySelectorAll('[data-fillable="true"]');
         paths.forEach(path => {
