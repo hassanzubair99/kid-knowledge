@@ -37,7 +37,7 @@ export default function LetterColoringPage() {
 
   const letterSvg = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.2)"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="180" font-family="sans-serif" stroke="black" stroke-width="2" fill="transparent" data-fillable="true">${isLowercase ? letter.toLowerCase() : letter}</text></g></svg>`;
   const objectSvg = alphabetSvgs[letter as keyof typeof alphabetSvgs] || '';
-  const objectSvgWithWrapper = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.2)">${objectSvg}</g></svg>`;
+  const objectSvgWithWrapper = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${objectSvg}</svg>`;
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
@@ -63,11 +63,11 @@ export default function LetterColoringPage() {
         </div>
       </header>
 
-      <main className="w-full flex-grow grid grid-cols-1 md:grid-cols-2 gap-12 items-center justify-center max-w-6xl">
-        <div className="w-full flex items-center justify-center">
+      <main className="w-full flex-grow grid grid-cols-1 md:grid-cols-2 gap-12 items-center justify-items-center max-w-6xl">
+        <div className="w-full max-w-lg flex items-center justify-center">
             <ColoringPage svgContent={letterSvg} />
         </div>
-        <div className="w-full flex items-center justify-center">
+        <div className="w-full max-w-lg flex items-center justify-center">
             <ColoringPage svgContent={objectSvgWithWrapper} />
         </div>
       </main>
