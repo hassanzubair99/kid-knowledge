@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -31,23 +31,23 @@ export default function ShapeColoringPage() {
   const currentIndex = shapeOrder.indexOf(shape);
   const svgContent = shapeSvgs[shape];
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (currentIndex < shapeOrder.length - 1) {
       const nextShape = shapeOrder[currentIndex + 1];
       router.push(`/coloring/${nextShape}`);
     } else {
       router.push('/coloring');
     }
-  };
+  }, [currentIndex, router]);
   
-  const handlePrevious = () => {
+  const handlePrevious = useCallback(() => {
     if (currentIndex > 0) {
       const prevShape = shapeOrder[currentIndex - 1];
       router.push(`/coloring/${prevShape}`);
     } else {
       router.push('/coloring');
     }
-  };
+  }, [currentIndex, router]);
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 w-full">

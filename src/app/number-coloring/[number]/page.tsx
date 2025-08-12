@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ColoringPage } from '@/components/coloring-page';
+import { useCallback } from 'react';
 
 const MAX_NUMBER = 30;
 
@@ -13,21 +14,21 @@ export default function NumberColoringPage() {
   const params = useParams();
   const number = parseInt(params.number as string, 10);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (number < MAX_NUMBER) {
       router.push(`/number-coloring/${number + 1}`);
     } else {
       router.push('/');
     }
-  };
+  },[number, router]);
 
-  const handlePrevious = () => {
+  const handlePrevious = useCallback(() => {
     if (number > 1) {
       router.push(`/number-coloring/${number - 1}`);
     } else {
       router.push('/');
     }
-  };
+  }, [number, router]);
 
   const svgContent = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.2)"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="160" font-family="sans-serif" stroke="black" stroke-width="2" fill="transparent" data-fillable="true">${number}</text></g></svg>`;
 

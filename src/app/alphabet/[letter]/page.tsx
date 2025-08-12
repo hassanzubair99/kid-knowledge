@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ColoringPage } from '@/components/coloring-page';
+import { useCallback } from 'react';
 
 export default function LetterColoringPage() {
   const router = useRouter();
@@ -14,23 +15,17 @@ export default function LetterColoringPage() {
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const currentIndex = alphabet.indexOf(letter);
 
-  const handleNext = () => {
-    if (currentIndex < alphabet.length - 1) {
-      const nextLetter = alphabet[currentIndex + 1];
-      router.push(`/alphabet/${nextLetter.toLowerCase()}`);
-    } else {
-      router.push('/');
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentIndex > 0) {
-      const prevLetter = alphabet[currentIndex - 1];
-      router.push(`/alphabet/${prevLetter.toLowerCase()}`);
-    } else {
-      router.push('/');
-    }
-  };
+  const handleNext = useCallback(() => {
+    const nextIndex = (currentIndex + 1) % alphabet.length;
+    const nextLetter = alphabet[nextIndex];
+    router.push(`/alphabet/${nextLetter.toLowerCase()}`);
+  }, [currentIndex, router, alphabet]);
+  
+  const handlePrevious = useCallback(() => {
+    const prevIndex = (currentIndex - 1 + alphabet.length) % alphabet.length;
+    const prevLetter = alphabet[prevIndex];
+    router.push(`/alphabet/${prevLetter.toLowerCase()}`);
+  }, [currentIndex, router, alphabet]);
   
   const isLowercase = letter.toLowerCase() === params.letter;
 
