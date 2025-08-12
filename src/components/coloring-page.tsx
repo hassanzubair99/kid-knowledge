@@ -33,13 +33,7 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
     setSelectedColor('transparent');
   };
 
-  // Inject stroke and initial fill to all paths
-  const processedSvgContent = svgContent
-    .replace(/<path/g, '<path stroke="hsl(var(--foreground))" stroke-width="0.5" fill="transparent"')
-    .replace(/<rect/g, '<rect stroke="hsl(var(--foreground))" stroke-width="0.5" fill="transparent"')
-    .replace(/<circle/g, '<circle stroke="hsl(var(--foreground))" stroke-width="0.5" fill="transparent"')
-    .replace(/<polygon/g, '<polygon stroke="hsl(var(--foreground))" stroke-width="0.5" fill="transparent"')
-    .replace(/<text/g, '<text stroke="hsl(var(--foreground))" stroke-width="0.5" fill="transparent"');
+  const processedSvgContent = svgContent;
 
   return (
     <div className="flex flex-col items-center gap-8 w-full">
