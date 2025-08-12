@@ -16,9 +16,10 @@ type ColoringCanvasProps = {
   title: string;
   items: ColoringItem[];
   itemType: 'shape' | 'number';
+  children?: React.ReactNode;
 };
 
-export function ColoringCanvas({ title, items, itemType }: ColoringCanvasProps) {
+export function ColoringCanvas({ title, items, itemType, children }: ColoringCanvasProps) {
   const [selectedColor, setSelectedColor] = useState('#FF4500');
   const [fills, setFills] = useState<Record<string, string>>({});
 
@@ -37,10 +38,10 @@ export function ColoringCanvas({ title, items, itemType }: ColoringCanvasProps) 
             <ArrowLeft className="w-8 h-8 text-white" />
           </Button>
         </Link>
-        <h1 className="text-5xl md:text-7xl font-bold text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
+        <h1 className="text-5xl md:text-7xl font-bold text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)] text-center flex-1">
           {title}
         </h1>
-        <div className="w-14" />
+        <div className="w-auto flex justify-end">{children || <div className="w-14" />}</div>
       </header>
 
       <div className="w-full max-w-5xl mb-8">
@@ -49,16 +50,22 @@ export function ColoringCanvas({ title, items, itemType }: ColoringCanvasProps) 
 
       <main className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 w-full max-w-6xl">
         {items.map((item) => {
-          const itemStyle = itemType === 'shape' ? { color: fills[item.id] || 'white' } : { backgroundColor: fills[item.id] || 'white' };
-          const itemClassName = itemType === 'shape' ? 'text-white' : 'text-primary';
+          const isFilled = fills[item.id];
+          let itemStyle: React.CSSProperties = {};
+          if (itemType === 'shape') {
+            itemStyle = { color: fills[item.id] || 'white' };
+          } else if (itemType === 'number') {
+            itemStyle = { backgroundColor: fills[item.id] || 'white' };
+          }
           
           return (
             <div
               key={item.id}
               onClick={() => handleItemClick(item.id)}
               className={cn(
-                "flex items-center justify-center bg-white rounded-2xl aspect-square border-4 border-white shadow-lg transform transition-transform hover:scale-110 hover:-rotate-3 cursor-pointer overflow-hidden",
-                itemClassName
+                "flex items-center justify-center rounded-2xl aspect-square border-4 border-white shadow-lg transform transition-transform hover:scale-110 hover:-rotate-3 cursor-pointer overflow-hidden",
+                 itemType === 'shape' ? 'bg-white' : '',
+                 isFilled && itemType === 'number' ? 'text-white' : 'text-primary'
               )}
               style={itemStyle}
             >
