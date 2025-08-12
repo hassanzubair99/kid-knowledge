@@ -33,7 +33,7 @@ export default function NumberColoringPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
-       <header className="w-full max-w-6xl flex items-center justify-between mb-8">
+       <header className="w-full flex items-center justify-between mb-8">
         <Button onClick={handlePrevious} variant="outline" size="icon" className="h-12 w-12 rounded-full">
             <ArrowLeft className="w-6 h-6" />
         </Button>
@@ -55,7 +55,7 @@ export default function NumberColoringPage() {
         </div>
       </header>
 
-      <main className="w-full max-w-4xl flex-grow flex items-center justify-center">
+      <main className="w-full flex-grow flex items-center justify-center">
         <div className="w-full mx-auto">
           <ColoringPage svgContent={svgContent} />
         </div>
