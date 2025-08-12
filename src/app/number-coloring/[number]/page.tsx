@@ -55,7 +55,7 @@ export default function NumberColoringPage() {
         </div>
       </header>
 
-      <main className="w-full max-w-2xl flex-grow flex items-center justify-center">
+      <main className="w-full max-w-4xl flex-grow flex items-center justify-center">
         <div className="w-full mx-auto">
           <ColoringPage svgContent={svgContent} />
         </div>
