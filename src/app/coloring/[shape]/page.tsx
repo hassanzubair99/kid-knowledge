@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight, Circle, Square, Star, Heart, Triangle, Diamond, Club, Spade } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Circle, Square, Star, Heart, Triangle, Diamond, Club, Spade, Rocket, Home } from 'lucide-react';
 import { ColorPalette } from '@/components/color-palette';
 import { cn } from '@/lib/utils';
 import { Confetti } from '@/components/confetti';
@@ -18,6 +18,8 @@ const shapeComponents: { [key: string]: React.ReactNode } = {
   diamond: <Diamond size={160} strokeWidth={2} />,
   club: <Club size={160} strokeWidth={2} />,
   spade: <Spade size={160} strokeWidth={2} />,
+  rocket: <Rocket size={160} strokeWidth={2} />,
+  house: <Home size={160} strokeWidth={2} />,
 };
 
 const shapeOrder = Object.keys(shapeComponents);
@@ -38,7 +40,13 @@ export default function ShapeColoringPage() {
         setIsColored(true);
         setShowConfetti(true);
         setTimeout(() => {
-            handleNext();
+            setShowConfetti(false);
+            if (currentIndex < shapeOrder.length - 1) {
+              const nextShape = shapeOrder[currentIndex + 1];
+              router.push(`/coloring/${nextShape}`);
+            } else {
+              router.push('/coloring');
+            }
         }, 2000);
     }
   };
@@ -48,18 +56,25 @@ export default function ShapeColoringPage() {
       const nextShape = shapeOrder[currentIndex + 1];
       router.push(`/coloring/${nextShape}`);
     } else {
-      router.push('/');
+      router.push('/coloring');
+    }
+  };
+  
+  const handlePrevious = () => {
+    if (currentIndex > 0) {
+      const prevShape = shapeOrder[currentIndex - 1];
+      router.push(`/coloring/${prevShape}`);
+    } else {
+      router.push('/coloring');
     }
   };
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
        <header className="w-full max-w-6xl flex items-center justify-between mb-8">
-        <Link href="/" passHref>
-          <Button variant="outline" size="icon" className="h-12 w-12 rounded-full">
+        <Button onClick={handlePrevious} variant="outline" size="icon" className="h-12 w-12 rounded-full">
             <ArrowLeft className="w-6 h-6" />
-          </Button>
-        </Link>
+        </Button>
         <h1 className="text-4xl md:text-5xl font-bold text-foreground text-center flex-1 capitalize">
           Color The {shape}
         </h1>
@@ -81,8 +96,10 @@ export default function ShapeColoringPage() {
         )}
         style={{ backgroundColor: 'hsl(var(--card))' }}
       >
-        <div style={{ color: isColored ? selectedColor : 'hsl(var(--foreground))' }}>
-          {ShapeComponent}
+        <div style={{ color: 'hsl(var(--foreground))' }} className="[&_svg]:stroke-current">
+          {React.isValidElement(ShapeComponent) ? React.cloneElement(ShapeComponent as React.ReactElement<any>, {
+            fill: isColored ? selectedColor : 'transparent',
+          }) : null}
         </div>
       </main>
 

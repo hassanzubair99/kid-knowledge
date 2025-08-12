@@ -13,7 +13,7 @@ const activities = [
   {
     title: 'Shape Coloring',
     description: 'Unleash your creativity with colorful shapes.',
-    href: '/coloring/circle',
+    href: '/coloring',
     icon: <Palette className="w-8 h-8" />,
   },
   {
