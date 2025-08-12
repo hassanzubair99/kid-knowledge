@@ -4,7 +4,7 @@ import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { DrawingCanvas } from '@/components/drawing-canvas';
+import { ColoringPage } from '@/components/coloring-page';
 
 const MAX_NUMBER = 30;
 
@@ -17,7 +17,7 @@ export default function NumberColoringPage() {
     if (number < MAX_NUMBER) {
       router.push(`/number-coloring/${number + 1}`);
     } else {
-      router.push('/'); 
+      router.push('/');
     }
   };
 
@@ -29,6 +29,8 @@ export default function NumberColoringPage() {
     }
   };
 
+  const svgContent = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="400" height="400"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="80" font-family="sans-serif" data-fillable="true">${number}</text></svg>`;
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
        <header className="w-full max-w-6xl flex items-center justify-between mb-8">
@@ -36,7 +38,7 @@ export default function NumberColoringPage() {
             <ArrowLeft className="w-6 h-6" />
         </Button>
         <h1 className="text-4xl md:text-5xl font-bold text-foreground text-center flex-1">
-          Draw The Number: {number}
+          Color The Number: {number}
         </h1>
         <div className="w-auto flex justify-end">
           {number < MAX_NUMBER ? (
@@ -54,9 +56,7 @@ export default function NumberColoringPage() {
       </header>
 
       <main className="w-full flex-grow flex items-center justify-center">
-        <DrawingCanvas>
-          <span className="opacity-50">{number}</span>
-        </DrawingCanvas>
+        <ColoringPage svgContent={svgContent} />
       </main>
 
     </div>

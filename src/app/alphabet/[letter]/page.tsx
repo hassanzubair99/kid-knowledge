@@ -4,7 +4,7 @@ import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { DrawingCanvas } from '@/components/drawing-canvas';
+import { ColoringPage } from '@/components/coloring-page';
 
 export default function LetterColoringPage() {
   const router = useRouter();
@@ -19,7 +19,7 @@ export default function LetterColoringPage() {
       const nextLetter = alphabet[currentIndex + 1];
       router.push(`/alphabet/${nextLetter.toLowerCase()}`);
     } else {
-      router.push('/'); // Go home if it's the last letter
+      router.push('/');
     }
   };
 
@@ -31,17 +31,19 @@ export default function LetterColoringPage() {
       router.push('/');
     }
   };
-
+  
   const isLowercase = letter.toLowerCase() === params.letter;
+
+  const svgContent = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="400" height="400"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="80" font-family="sans-serif" data-fillable="true">${isLowercase ? letter.toLowerCase() : letter}</text></svg>`;
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
-       <header className="w-full max-w-6xl flex items-center justify-between mb-8">
+      <header className="w-full max-w-6xl flex items-center justify-between mb-8">
         <Button onClick={handlePrevious} variant="outline" size="icon" className="h-12 w-12 rounded-full">
-            <ArrowLeft className="w-6 h-6" />
+          <ArrowLeft className="w-6 h-6" />
         </Button>
         <h1 className="text-4xl md:text-5xl font-bold text-foreground text-center flex-1">
-          Draw The Letter: {letter}
+          Color The Letter: {letter}
         </h1>
         <div className="w-auto flex justify-end">
           {currentIndex < alphabet.length - 1 ? (
@@ -49,21 +51,18 @@ export default function LetterColoringPage() {
               <ArrowRight className="w-6 h-6" />
             </Button>
           ) : (
-             <Link href="/" passHref>
-                <Button variant="outline" className="h-12 rounded-full">
-                    Finish
-                </Button>
+            <Link href="/" passHref>
+              <Button variant="outline" className="h-12 rounded-full">
+                Finish
+              </Button>
             </Link>
           )}
         </div>
       </header>
 
       <main className="w-full flex-grow flex items-center justify-center">
-        <DrawingCanvas>
-            <span className='opacity-50'>{isLowercase ? letter.toLowerCase() : letter}</span>
-        </DrawingCanvas>
+        <ColoringPage svgContent={svgContent} />
       </main>
-
     </div>
   );
 }
