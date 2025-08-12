@@ -1,22 +1,22 @@
-export const HouseSvg = `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+export const HouseSvg = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
   <!-- House Body -->
-  <path d="M50 70 H150 V130 H50 Z" data-fillable="true" />
+  <path d="M50 95 H150 V165 H50 Z" data-fillable="true" stroke-width="2" stroke="black" fill="transparent" />
   
   <!-- Roof -->
-  <path d="M40 70 L100 40 L160 70 Z" data-fillable="true" />
+  <path d="M40 95 L100 55 L160 95 Z" data-fillable="true" stroke-width="2" stroke="black" fill="transparent" />
   
   <!-- Door -->
-  <path d="M90 100 H110 V130 H90 Z" data-fillable="true" />
+  <path d="M90 130 H110 V165 H90 Z" data-fillable="true" stroke-width="2" stroke="black" fill="transparent" />
   
   <!-- Window Left -->
-  <path d="M60 80 H80 V100 H60 Z" data-fillable="true" />
+  <path d="M60 105 H80 V125 H60 Z" data-fillable="true" stroke-width="2" stroke="black" fill="transparent" />
   
   <!-- Window Right -->
-  <path d="M120 80 H140 V100 H120 Z" data-fillable="true" />
+  <path d="M120 105 H140 V125 H120 Z" data-fillable="true" stroke-width="2" stroke="black" fill="transparent" />
 
   <!-- Chimney -->
-  <path d="M130 45 H140 V60 H130 Z" data-fillable="true" />
+  <path d="M130 65 H140 V80 H130 Z" data-fillable="true" stroke-width="2" stroke="black" fill="transparent" />
 
   <!-- Sun -->
-  <circle cx="170" cy="30" r="15" data-fillable="true" />
+  <circle cx="170" cy="45" r="20" data-fillable="true" stroke-width="2" stroke="black" fill="transparent" />
 </svg>`;

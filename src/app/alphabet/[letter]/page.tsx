@@ -35,9 +35,9 @@ export default function LetterColoringPage() {
   
   const isLowercase = letter.toLowerCase() === params.letter;
 
-  const letterSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g><text x="50" y="50" dominant-baseline="middle" text-anchor="middle" font-size="90" font-family="sans-serif" stroke="black" stroke-width="1" fill="transparent" data-fillable="true">${isLowercase ? letter.toLowerCase() : letter}</text></g></svg>`;
+  const letterSvg = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="180" font-family="sans-serif" stroke="black" stroke-width="2" fill="transparent" data-fillable="true">${isLowercase ? letter.toLowerCase() : letter}</text></g></svg>`;
   const objectSvg = alphabetSvgs[letter as keyof typeof alphabetSvgs] || '';
-  const objectSvgWithWrapper = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${objectSvg}</svg>`;
+  const objectSvgWithWrapper = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${objectSvg}</svg>`;
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
