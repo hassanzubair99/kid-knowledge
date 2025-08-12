@@ -8,9 +8,7 @@ import {
 import { z } from 'zod';
 
 const ActionInputSchema = z.object({
-  gradeLevel: z.coerce.number().min(1).max(8),
   topic: z.string(),
-  difficulty: z.enum(['easy', 'medium', 'hard']),
 });
 
 export async function getQuestion(

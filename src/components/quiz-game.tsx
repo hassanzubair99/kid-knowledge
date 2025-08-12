@@ -27,9 +27,7 @@ export function QuizGame() {
   const [showConfetti, setShowConfetti] = useState(false);
 
   const quizParams = useMemo(() => ({
-    gradeLevel: Number(searchParams.get('gradeLevel')) || 3,
     topic: searchParams.get('topic') || 'addition',
-    difficulty: (searchParams.get('difficulty') as 'easy' | 'medium' | 'hard') || 'easy',
   }), [searchParams]);
 
   const fetchNewQuestion = useCallback(async () => {
@@ -52,6 +50,12 @@ export function QuizGame() {
   useEffect(() => {
     fetchNewQuestion();
   }, [fetchNewQuestion]);
+  
+  const handleNextQuestion = useCallback(() => {
+    setSelectedAnswer(null);
+    setIsCorrect(null);
+    fetchNewQuestion();
+  }, [fetchNewQuestion]);
 
   const handleAnswer = (answer: number) => {
     if (status !== 'playing') return;
@@ -63,13 +67,12 @@ export function QuizGame() {
       setScore((prev) => prev + 10);
       setShowConfetti(true);
     }
+    
+    setTimeout(() => {
+        handleNextQuestion();
+    }, 1500);
   };
   
-  const handleNextQuestion = () => {
-    setSelectedAnswer(null);
-    setIsCorrect(null);
-    fetchNewQuestion();
-  };
 
   if (status === 'loading') {
     return <QuizGameSkeleton />;
@@ -127,7 +130,7 @@ export function QuizGame() {
           </CardContent>
         </Card>
 
-        <AlertDialog open={status === 'answered'}>
+        <AlertDialog open={status === 'answered' && isCorrect !== null}>
           <AlertDialogContent className="text-center w-[90%] sm:w-full max-w-sm rounded-lg">
             <AlertDialogHeader>
               {isCorrect ? (
@@ -148,9 +151,7 @@ export function QuizGame() {
                 </>
               )}
             </AlertDialogHeader>
-            <AlertDialogAction onClick={handleNextQuestion} className="h-12 w-full text-lg mt-4">
-              Next Question
-            </AlertDialogAction>
+            {/* The dialog will close automatically */}
           </AlertDialogContent>
         </AlertDialog>
       </div>

@@ -3,10 +3,11 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { ColorPalette } from './color-palette';
 import { Button } from './ui/button';
-import { Eraser, Trash2 } from 'lucide-react';
+import { Eraser, Trash2, Check } from 'lucide-react';
 
 interface ColoringPageProps {
   svgContent: string;
+  onFinish?: () => void;
 }
 
 const getProcessedSvg = (svgString: string, currentFills: Record<string, string>) => {
@@ -34,7 +35,7 @@ const getProcessedSvg = (svgString: string, currentFills: Record<string, string>
 };
 
 
-function ColoringPageComponent({ svgContent }: ColoringPageProps) {
+function ColoringPageComponent({ svgContent, onFinish }: ColoringPageProps) {
   const [selectedColor, setSelectedColor] = useState('#8B5CF6');
   const [fills, setFills] = useState<Record<string, string>>({});
 
@@ -79,15 +80,21 @@ function ColoringPageComponent({ svgContent }: ColoringPageProps) {
         />
         <div className="w-full max-w-xl flex flex-col gap-4">
             <ColorPalette selectedColor={selectedColor} onColorSelect={setSelectedColor} />
-            <div className="flex justify-center gap-4">
-                <Button variant="outline" onClick={setEraser}>
+            <div className="flex justify-center items-center gap-4">
+                <Button variant="outline" onClick={setEraser} className="h-12 text-base">
                     <Eraser className="mr-2" />
                     Eraser
                 </Button>
-                <Button variant="destructive" onClick={clearColors}>
+                <Button variant="destructive" onClick={clearColors} className="h-12 text-base">
                     <Trash2 className="mr-2" />
                     Clear All
                 </Button>
+                {onFinish && (
+                    <Button onClick={onFinish} className="h-12 text-base bg-green-500 hover:bg-green-600">
+                        <Check className="mr-2" />
+                        Done
+                    </Button>
+                )}
             </div>
       </div>
     </div>

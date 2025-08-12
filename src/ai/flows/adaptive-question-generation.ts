@@ -12,11 +12,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AdaptiveQuestionInputSchema = z.object({
-  gradeLevel: z.number().describe('The grade level of the child.'),
   topic: z.string().describe('The math topic for the question.'),
-  difficulty: z
-    .enum(['easy', 'medium', 'hard'])
-    .describe('The difficulty level of the question.'),
 });
 export type AdaptiveQuestionInput = z.infer<typeof AdaptiveQuestionInputSchema>;
 
@@ -37,17 +33,17 @@ const prompt = ai.definePrompt({
   name: 'adaptiveQuestionPrompt',
   input: {schema: AdaptiveQuestionInputSchema},
   output: {schema: AdaptiveQuestionOutputSchema},
-  prompt: `You are a math question generator for children.
+  prompt: `You are a math question generator for children at a primary school level.
 
-  Generate a math question for a child in grade {{gradeLevel}} on the topic of {{topic}} with {{difficulty}} difficulty.
+  Generate a math question on the topic of {{topic}}.
 
   The question should be formatted as a string.
   The answer should be a number.
-  Generate 4 multiple choice options, one of which is the correct answer.  The options should be an array of numbers.
+  Generate 4 multiple choice options, one of which is the correct answer. The options should be an array of numbers.
 
-  Make sure the question, answer, and options are appropriate for the grade level and difficulty.
+  Make sure the question, answer, and options are appropriate for a general audience of children learning basic math. The numbers should be simple. For division, ensure the result is a whole number.
 
-  The question should be challenging but not overwhelming.
+  Generate one of at least 50 random variations of the question to ensure variety.
   `,
 });
 
@@ -62,4 +58,3 @@ const adaptiveQuestionFlow = ai.defineFlow(
     return output!;
   }
 );
-

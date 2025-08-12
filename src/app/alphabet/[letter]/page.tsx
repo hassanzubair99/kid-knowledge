@@ -42,7 +42,7 @@ export default function LetterColoringPage() {
         </h1>
         <div className="flex justify-end">
           {currentIndex < alphabet.length - 1 ? (
-            <Button onClick={handleNext} size="icon" className="h-10 w-10 sm:h-12 sm:w-12 rounded-full">
+            <Button onClick={handleNext} variant="outline" size="icon" className="h-10 w-10 sm:h-12 sm:w-12 rounded-full">
               <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </Button>
           ) : (
@@ -57,7 +57,7 @@ export default function LetterColoringPage() {
 
       <div className="flex-grow flex flex-col items-center justify-center">
         <div className="w-full max-w-lg">
-            <ColoringPage svgContent={letterSvg} />
+            <ColoringPage svgContent={letterSvg} onFinish={handleNext} />
         </div>
       </div>
     </main>
