@@ -13,9 +13,13 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
   const [selectedColor, setSelectedColor] = useState('#8B5CF6');
   const [fills, setFills] = useState<Record<string, string>>({});
   const svgContainerRef = useRef<HTMLDivElement>(null);
+  const [internalSvgContent, setInternalSvgContent] = useState('');
   
   // Assign unique IDs to fillable elements
   const getProcessedSvg = useCallback((svgString: string) => {
+    if (typeof window === 'undefined') {
+      return ''; // Don't run on server
+    }
     const parser = new DOMParser();
     const svgDoc = parser.parseFromString(svgString, "image/svg+xml");
     const elements = svgDoc.querySelectorAll('[data-fillable="true"]');
@@ -24,9 +28,11 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
       const id = `fillable-${index}`;
       element.setAttribute('id', id);
 
-      if (!element.getAttribute('fill')) {
+      const existingFill = element.getAttribute('fill');
+      if (!existingFill || existingFill === 'transparent') {
         element.setAttribute('fill', 'transparent');
       }
+      
       if (!element.getAttribute('stroke')) {
         element.setAttribute('stroke', 'black');
       }
@@ -37,8 +43,6 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
     return new XMLSerializer().serializeToString(svgDoc.documentElement);
   }, []);
 
-  const [internalSvgContent, setInternalSvgContent] = useState(() => getProcessedSvg(svgContent));
-  
   useEffect(() => {
     setInternalSvgContent(getProcessedSvg(svgContent));
     setFills({});
@@ -64,11 +68,10 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
       return;
     }
     
-    if (!target.dataset.fillable) {
-      const parent = target.closest<SVGElement>('[data-fillable="true"]');
-      if (parent) {
-        target = parent;
-      }
+    // Find the closest parent that is fillable
+    const fillableParent = target.closest<SVGElement>('[data-fillable="true"]');
+    if (fillableParent) {
+      target = fillableParent;
     }
     
     if (target.dataset.fillable === 'true' && target.id) {
@@ -81,13 +84,17 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
   };
   
   const clearColors = () => {
-    setFills({});
-    if (svgContainerRef.current) {
-        const paths = svgContainerRef.current.querySelectorAll('[data-fillable="true"]');
+    const newFills: Record<string, string> = {};
+     if (svgContainerRef.current) {
+        const paths = svgContainerRef.current.querySelectorAll<SVGElement>('[data-fillable="true"]');
         paths.forEach(path => {
-            (path as SVGElement).setAttribute('fill', 'transparent');
+            if (path.id) {
+               newFills[path.id] = 'transparent';
+            }
+            path.setAttribute('fill', 'transparent');
         });
     }
+    setFills(newFills);
   }
 
   const setEraser = () => {
