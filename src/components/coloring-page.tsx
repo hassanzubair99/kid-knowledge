@@ -84,7 +84,7 @@ export function ColoringPage({ svgContent }: ColoringPageProps) {
         <div
             ref={svgContainerRef}
             onClick={handleColorClick}
-            className="w-full max-w-2xl aspect-square border-4 border-primary rounded-lg shadow-2xl p-4 bg-white cursor-pointer"
+            className="w-full max-w-3xl aspect-square border-4 border-primary rounded-lg shadow-2xl p-4 bg-white cursor-pointer"
             dangerouslySetInnerHTML={{ __html: internalSvgContent }}
         />
         <div className="w-full max-w-xl flex flex-col gap-4">
