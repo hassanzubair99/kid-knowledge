@@ -64,10 +64,10 @@ export default function LetterColoringPage() {
       </header>
 
       <main className="w-full flex-grow grid grid-cols-1 md:grid-cols-2 gap-12 items-center justify-center max-w-6xl">
-        <div className="w-full mx-auto">
+        <div className="w-full flex items-center justify-center">
             <ColoringPage svgContent={letterSvg} />
         </div>
-        <div className="w-full mx-auto">
+        <div className="w-full flex items-center justify-center">
             <ColoringPage svgContent={objectSvgWithWrapper} />
         </div>
       </main>

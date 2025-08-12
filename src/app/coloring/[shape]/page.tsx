@@ -73,8 +73,8 @@ export default function ShapeColoringPage() {
         </div>
       </header>
 
-      <main className="w-full flex-grow grid grid-cols-1 gap-12 items-center justify-center max-w-2xl">
-        <div className="w-full mx-auto">
+      <main className="w-full flex-grow flex items-center justify-center">
+        <div className="w-full max-w-2xl">
           <ColoringPage svgContent={svgContent} />
         </div>
       </main>
