@@ -2,50 +2,125 @@
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { getQuestion } from '@/app/quiz/actions';
-import type { AdaptiveQuestionOutput } from '@/ai/flows/adaptive-question-generation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { PartyPopper, XCircle, ArrowLeft } from 'lucide-react';
 import { Confetti } from './confetti';
 import { QuizGameSkeleton } from './quiz-game-skeleton';
 
 type QuizStatus = 'playing' | 'answered' | 'loading' | 'error';
+type Topic = 'addition' | 'subtraction' | 'multiplication' | 'division';
+
+interface Question {
+  question: string;
+  answer: number;
+  options: number[];
+}
+
+function generateLocalQuestion(topic: Topic): Question {
+  let num1: number, num2: number, answer: number;
+
+  switch (topic) {
+    case 'addition':
+      num1 = Math.floor(Math.random() * 20) + 1;
+      num2 = Math.floor(Math.random() * 20) + 1;
+      answer = num1 + num2;
+      return {
+        question: `${num1} + ${num2} = ?`,
+        answer,
+        options: generateOptions(answer),
+      };
+    case 'subtraction':
+      num1 = Math.floor(Math.random() * 20) + 10;
+      num2 = Math.floor(Math.random() * 10) + 1;
+      answer = num1 - num2;
+      return {
+        question: `${num1} - ${num2} = ?`,
+        answer,
+        options: generateOptions(answer),
+      };
+    case 'multiplication':
+      num1 = Math.floor(Math.random() * 10) + 1;
+      num2 = Math.floor(Math.random() * 10) + 1;
+      answer = num1 * num2;
+      return {
+        question: `${num1} × ${num2} = ?`,
+        answer,
+        options: generateOptions(answer),
+      };
+    case 'division':
+      num2 = Math.floor(Math.random() * 9) + 2; // Divisor
+      answer = Math.floor(Math.random() * 9) + 2; // Result
+      num1 = num2 * answer; // Dividend
+      return {
+        question: `${num1} ÷ ${num2} = ?`,
+        answer,
+        options: generateOptions(answer),
+      };
+    default:
+      // Fallback to addition
+      num1 = Math.floor(Math.random() * 20) + 1;
+      num2 = Math.floor(Math.random() * 20) + 1;
+      answer = num1 + num2;
+      return {
+        question: `${num1} + ${num2} = ?`,
+        answer,
+        options: generateOptions(answer),
+      };
+  }
+}
+
+function generateOptions(correctAnswer: number): number[] {
+  const options = new Set<number>();
+  options.add(correctAnswer);
+
+  while (options.size < 4) {
+    const randomOffset = Math.floor(Math.random() * 10) - 5;
+    const incorrectOption = correctAnswer + randomOffset;
+    if (incorrectOption !== correctAnswer && incorrectOption >= 0) {
+      options.add(incorrectOption);
+    }
+  }
+
+  // Shuffle the options
+  return Array.from(options).sort(() => Math.random() - 0.5);
+}
+
 
 export function QuizGame() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { toast } = useToast();
 
-  const [question, setQuestion] = useState<AdaptiveQuestionOutput | null>(null);
+  const [question, setQuestion] = useState<Question | null>(null);
   const [status, setStatus] = useState<QuizStatus>('loading');
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [score, setScore] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
 
-  const quizParams = useMemo(() => ({
-    topic: searchParams.get('topic') || 'addition',
-  }), [searchParams]);
+  const topic = useMemo(() => {
+    return (searchParams.get('topic') as Topic) || 'addition';
+  }, [searchParams]);
 
-  const fetchNewQuestion = useCallback(async () => {
+  const fetchNewQuestion = useCallback(() => {
     setStatus('loading');
     setShowConfetti(false);
-    const result = await getQuestion(quizParams);
-    if (result.success) {
-      setQuestion(result.data);
+    try {
+      const newQuestion = generateLocalQuestion(topic);
+      setQuestion(newQuestion);
       setStatus('playing');
-    } else {
+    } catch (error) {
       toast({
         variant: 'destructive',
         title: 'Oh no! Something went wrong.',
-        description: result.error,
+        description: 'Could not generate a question.',
       });
       setStatus('error');
     }
-  }, [quizParams, toast]);
+  }, [topic, toast]);
 
   useEffect(() => {
     fetchNewQuestion();
@@ -74,7 +149,7 @@ export function QuizGame() {
   };
   
 
-  if (status === 'loading') {
+  if (status === 'loading' || !question) {
     return <QuizGameSkeleton />;
   }
 
