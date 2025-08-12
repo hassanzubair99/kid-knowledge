@@ -29,7 +29,7 @@ export default function NumberColoringPage() {
     }
   };
 
-  const svgContent = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="160" font-family="sans-serif" stroke="black" stroke-width="2" fill="transparent" data-fillable="true">${number}</text></svg>`;
+  const svgContent = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.2)"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="160" font-family="sans-serif" stroke="black" stroke-width="2" fill="transparent" data-fillable="true">${number}</text></g></svg>`;
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 w-full">
@@ -55,7 +55,7 @@ export default function NumberColoringPage() {
         </div>
       </header>
 
-      <main className="w-full flex-grow flex items-center justify-center">
+      <main className="w-full flex-grow flex items-center justify-center max-w-2xl">
         <div className="w-full mx-auto">
           <ColoringPage svgContent={svgContent} />
         </div>

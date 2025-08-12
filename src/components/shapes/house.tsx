@@ -1,4 +1,4 @@
-export const HouseSvg = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+export const HouseSvg = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.2)" transform-origin="center">
   <!-- House Body -->
   <path d="M50 95 H150 V165 H50 Z" data-fillable="true" stroke-width="2" stroke="black" fill="transparent" />
   
@@ -19,4 +19,4 @@ export const HouseSvg = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/200
 
   <!-- Sun -->
   <circle cx="170" cy="45" r="20" data-fillable="true" stroke-width="2" stroke="black" fill="transparent" />
-</svg>`;
+</g></svg>`;
