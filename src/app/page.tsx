@@ -1,7 +1,12 @@
+'use client';
+
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy, Mail, PenSquare } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { UserProfile } from '@/components/user-profile';
+import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy, Mail, PenSquare, Search } from 'lucide-react';
 
 const activities = [
   {
@@ -67,10 +72,25 @@ const activities = [
 ];
 
 export default function Home() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredActivities = useMemo(() => {
+    if (!searchQuery) {
+      return activities;
+    }
+    return activities.filter(activity => 
+      activity.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      activity.description.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [searchQuery]);
+
   return (
     <main className="flex flex-col items-center p-4 sm:p-6 md:p-8 min-h-screen bg-background text-foreground">
       <div className="w-full max-w-7xl mx-auto">
-        <header className="text-center py-8 sm:py-12 md:py-16">
+        <header className="relative text-center py-8 sm:py-12 md:py-16">
+          <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
+            <UserProfile />
+          </div>
           <div className="inline-block p-4 bg-primary/10 rounded-full mb-4 sm:mb-6">
             <div className="inline-flex p-4 sm:p-5 bg-primary/20 rounded-full text-primary">
                 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap h-10 w-10 sm:h-12 sm:w-12 md:h-16 md:w-16"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.084a1 1 0 0 0 0 1.838l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 6 0 0 0 12 0v-3.5"/></svg>
@@ -82,10 +102,21 @@ export default function Home() {
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground mt-4 max-w-3xl mx-auto">
             An engaging platform for kids to explore math, colors, and the alphabet in a fun, interactive way.
           </p>
+          <div className="relative max-w-2xl mx-auto mt-8">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Input 
+              type="text"
+              placeholder="Search for a game..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full h-14 pl-12 pr-4 rounded-full text-lg shadow-lg"
+            />
+          </div>
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {activities.map((activity) => (
+          {filteredActivities.length > 0 ? (
+            filteredActivities.map((activity) => (
              <Link
               href={activity.href}
               key={activity.title}
@@ -115,7 +146,10 @@ export default function Home() {
                 </div>
               </Card>
             </Link>
-          ))}
+            ))
+          ) : (
+            <p className="text-center text-muted-foreground md:col-span-2 lg:col-span-3">No games found for your search.</p>
+          )}
         </div>
       </div>
     </main>
