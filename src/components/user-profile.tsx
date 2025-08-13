@@ -27,7 +27,10 @@ export function UserProfile() {
   useEffect(() => {
     const savedName = localStorage.getItem('userName');
     const savedAvatar = localStorage.getItem('userAvatar');
-    if (savedName) setName(savedName);
+    if (savedName) {
+        setName(savedName);
+        setTempName(savedName);
+    }
     if (savedAvatar) setAvatar(savedAvatar);
   }, []);
 
