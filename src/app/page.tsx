@@ -50,32 +50,34 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {activities.map((activity, index) => (
-            <Link href={activity.href} key={activity.title} passHref legacyBehavior>
-              <a className="group block">
-                <Card className={`h-full bg-card border-2 border-border/20 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col ${index < 2 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
-                  <div className={`flex-shrink-0 p-6 lg:p-8 flex items-center justify-center bg-primary/5 rounded-t-lg lg:rounded-none ${index < 2 ? 'lg:rounded-l-lg' : 'lg:rounded-r-lg'}`}>
-                    <div className="p-4 rounded-full bg-primary/10 text-primary">
-                      {activity.icon}
-                    </div>
+            <Link
+              href={activity.href}
+              key={activity.title}
+              className="group block"
+            >
+              <Card className={`h-full bg-card border-2 border-border/20 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col ${index < 2 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
+                <div className={`flex-shrink-0 p-6 lg:p-8 flex items-center justify-center bg-primary/5 rounded-t-lg lg:rounded-none ${index < 2 ? 'lg:rounded-l-lg' : 'lg:rounded-r-lg'}`}>
+                  <div className="p-4 rounded-full bg-primary/10 text-primary">
+                    {activity.icon}
                   </div>
-                  <div className="flex flex-col flex-grow">
-                    <CardHeader className="space-y-0 pb-2">
-                      <CardTitle className="text-2xl font-bold">{activity.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                      <CardDescription className="text-base text-muted-foreground mb-4">
-                        {activity.description}
-                      </CardDescription>
-                    </CardContent>
-                    <CardContent>
-                      <Button variant="ghost" className="w-full justify-start p-0 h-auto text-base text-primary group-hover:underline font-semibold">
-                        Start Learning
-                        <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-                      </Button>
-                    </CardContent>
-                  </div>
-                </Card>
-              </a>
+                </div>
+                <div className="flex flex-col flex-grow">
+                  <CardHeader className="space-y-0 pb-2">
+                    <CardTitle className="text-2xl font-bold">{activity.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <CardDescription className="text-base text-muted-foreground mb-4">
+                      {activity.description}
+                    </CardDescription>
+                  </CardContent>
+                  <CardContent>
+                    <Button variant="ghost" className="w-full justify-start p-0 h-auto text-base text-primary group-hover:underline font-semibold">
+                      Start Learning
+                      <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+                    </Button>
+                  </CardContent>
+                </div>
+              </Card>
             </Link>
           ))}
         </div>
