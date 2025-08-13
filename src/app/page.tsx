@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList } from 'lucide-react';
+import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked } from 'lucide-react';
 
 const activities = [
   {
@@ -15,6 +15,12 @@ const activities = [
     description: 'Unleash your creativity with colorful shapes.',
     href: '/coloring',
     icon: <Palette className="w-8 h-8" />,
+  },
+   {
+    title: 'English Grammar',
+    description: 'Practice your grammar with fun exercises.',
+    href: '/grammar',
+    icon: <BookMarked className="w-8 h-8" />,
   },
   {
     title: 'Spelling & Knowledge',
@@ -61,7 +67,7 @@ export default function Home() {
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {activities.map((activity, index) => (
+          {activities.map((activity) => (
              <Link
               href={activity.href}
               key={activity.title}

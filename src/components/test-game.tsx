@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { RefreshCw, Trophy } from 'lucide-react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 type GameState = 'playing' | 'finished';
 
@@ -76,54 +76,74 @@ export function TestGame() {
       }
     });
 
-    const chartData = Object.entries(categoryScores).map(([name, scores]) => ({
-      name,
-      percentage: Math.round((scores.correct / scores.total) * 100),
-    }));
+    const getGrade = (percentage: number) => {
+        if (percentage >= 95) return 'A+';
+        if (percentage >= 90) return 'A';
+        if (percentage >= 85) return 'B+';
+        if (percentage >= 80) return 'B';
+        if (percentage >= 75) return 'C+';
+        if (percentage >= 70) return 'C';
+        if (percentage >= 60) return 'D';
+        return 'Fail';
+    }
+
+    const reportData = Object.entries(categoryScores).map(([name, scores]) => {
+        const percentage = Math.round((scores.correct / scores.total) * 100);
+        return {
+            name,
+            score: `${scores.correct}/${scores.total}`,
+            percentage: `${percentage}%`,
+            grade: getGrade(percentage)
+        }
+    });
 
     const totalCorrect = answers.filter(a => a.isCorrect).length;
     const totalQuestions = answers.length;
     const overallPercentage = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+    const overallGrade = getGrade(overallPercentage);
 
-    let grade = 'Fail';
-    if (overallPercentage >= 90) grade = 'A';
-    else if (overallPercentage >= 80) grade = 'B';
-    else if (overallPercentage >= 70) grade = 'C';
-    else if (overallPercentage >= 60) grade = 'D';
-
-    return { chartData, overallPercentage, grade, totalCorrect, totalQuestions };
+    return { reportData, overallPercentage, overallGrade, totalCorrect, totalQuestions };
   }, [gameState, answers]);
 
   if (gameState === 'finished' && results) {
     return (
-      <Card className="p-4 sm:p-6">
+      <Card className="p-2 sm:p-4">
         <CardHeader className="text-center p-2 sm:p-4">
           <Trophy className="w-12 h-12 sm:w-16 sm:h-16 text-yellow-400 mx-auto mb-4" />
           <CardTitle className="text-2xl sm:text-3xl font-bold">Test Complete!</CardTitle>
           <CardDescription className="text-base sm:text-lg text-muted-foreground mt-2">
-            You answered <span className="font-bold text-primary">{results.totalCorrect}</span> out of <span className="font-bold text-primary">{results.totalQuestions}</span> questions correctly.
-            <br/>
-            Your score is <span className="font-bold text-primary">{results.overallPercentage}%</span> and your grade is <span className="font-bold text-primary">{results.grade}</span>.
+            Here is your detailed report card.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="h-64 sm:h-80 w-full mt-4">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={results.chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis unit="%" />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--background))',
-                    borderColor: 'hsl(var(--border))',
-                  }}
-                />
-                <Legend />
-                <Bar dataKey="percentage" fill="hsl(var(--primary))" name="Score by Category (%)" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead className="font-bold">Subject</TableHead>
+                        <TableHead className="text-right font-bold">Score</TableHead>
+                        <TableHead className="text-right font-bold">Percentage</TableHead>
+                        <TableHead className="text-right font-bold">Grade</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {results.reportData.map((row) => (
+                        <TableRow key={row.name}>
+                            <TableCell className="font-medium">{row.name}</TableCell>
+                            <TableCell className="text-right">{row.score}</TableCell>
+                            <TableCell className="text-right">{row.percentage}</TableCell>
+                            <TableCell className="text-right font-semibold">{row.grade}</TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+                <TableFooter>
+                    <TableRow className="bg-muted/50">
+                        <TableHead className="font-extrabold text-lg">Grand Total</TableHead>
+                        <TableHead className="text-right font-extrabold text-lg">{results.totalCorrect}/{results.totalQuestions}</TableHead>
+                        <TableHead className="text-right font-extrabold text-lg">{results.overallPercentage}%</TableHead>
+                        <TableHead className="text-right font-extrabold text-lg">{results.overallGrade}</TableHead>
+                    </TableRow>
+                </TableFooter>
+            </Table>
         </CardContent>
         <CardFooter className="flex justify-center mt-4">
             <Button onClick={restartGame}>
