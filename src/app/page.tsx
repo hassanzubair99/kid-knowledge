@@ -7,7 +7,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { UserProfile } from '@/components/user-profile';
-import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy, Mail, PenSquare, Search, CheckCircle2 } from 'lucide-react';
+import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy, Mail, PenSquare, Search, CheckCircle2, MessageCircleQuestion } from 'lucide-react';
 
 const activities = [
   {
@@ -16,6 +16,13 @@ const activities = [
     description: 'Challenge yourself with fun math problems.',
     href: '/quiz',
     icon: <Calculator className="w-8 h-8" />,
+  },
+  {
+    id: 'word-problems',
+    title: 'Math Word Problems',
+    description: 'Solve tricky word problems with AI help.',
+    href: '/word-problems',
+    icon: <MessageCircleQuestion className="w-8 h-8" />,
   },
   {
     id: 'shape-coloring',

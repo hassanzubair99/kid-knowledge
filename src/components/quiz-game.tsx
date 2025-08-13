@@ -1,14 +1,17 @@
+
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { PartyPopper, XCircle, ArrowLeft } from 'lucide-react';
 import { Confetti } from './confetti';
 import { QuizGameSkeleton } from './quiz-game-skeleton';
+import { Textarea } from './ui/textarea';
+import { Label } from './ui/label';
 
 type QuizStatus = 'playing' | 'answered' | 'loading' | 'error';
 type Topic = 'addition' | 'subtraction' | 'multiplication' | 'division';
@@ -211,6 +214,10 @@ export function QuizGame() {
               ))}
             </div>
           </CardContent>
+           <CardFooter className="flex-col items-start gap-2 pt-6">
+              <Label htmlFor="rough-work" className="text-sm font-semibold">Rough Work</Label>
+              <Textarea id="rough-work" placeholder="You can do your calculations here. This won't be graded." rows={3} />
+            </CardFooter>
         </Card>
 
         <AlertDialog open={status === 'answered' && isCorrect !== null}>
