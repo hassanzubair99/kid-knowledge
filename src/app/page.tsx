@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy } from 'lucide-react';
+import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy, Mail } from 'lucide-react';
 
 const activities = [
   {
@@ -33,6 +33,12 @@ const activities = [
     description: 'Test your knowledge and spelling skills.',
     href: '/spelling',
     icon: <SpellCheck className="w-8 h-8" />,
+  },
+  {
+    title: 'Letter Writing',
+    description: 'Practice writing letters with AI feedback.',
+    href: '/letter-writing',
+    icon: <Mail className="w-8 h-8" />,
   },
   {
     title: 'Final Test',
