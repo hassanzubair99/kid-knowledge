@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calculator, Palette, Hash, CaseSensitive, ArrowRight } from 'lucide-react';
+import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck } from 'lucide-react';
 
 const activities = [
   {
@@ -15,6 +15,12 @@ const activities = [
     description: 'Unleash your creativity with colorful shapes.',
     href: '/coloring',
     icon: <Palette className="w-8 h-8" />,
+  },
+  {
+    title: 'Spelling & Knowledge',
+    description: 'Test your knowledge and spelling skills.',
+    href: '/spelling',
+    icon: <SpellCheck className="w-8 h-8" />,
   },
   {
     title: 'Number Coloring',
@@ -50,13 +56,13 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {activities.map((activity, index) => (
-            <Link
+             <Link
               href={activity.href}
               key={activity.title}
               className="group block"
             >
-              <Card className={`h-full bg-card border-2 border-border/20 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col ${index < 2 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
-                <div className={`flex-shrink-0 p-6 lg:p-8 flex items-center justify-center bg-primary/5 rounded-t-lg lg:rounded-none ${index < 2 ? 'lg:rounded-l-lg' : 'lg:rounded-r-lg'}`}>
+              <Card className={`h-full bg-card border-2 border-border/20 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col ${index === 0 || index === 2 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
+                <div className={`flex-shrink-0 p-6 lg:p-8 flex items-center justify-center bg-primary/5 rounded-t-lg lg:rounded-none ${index === 0 || index === 2 ? 'lg:rounded-l-lg' : 'lg:rounded-r-lg'}`}>
                   <div className="p-4 rounded-full bg-primary/10 text-primary">
                     {activity.icon}
                   </div>
