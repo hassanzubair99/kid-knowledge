@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy, Mail } from 'lucide-react';
+import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy, Mail, PenSquare } from 'lucide-react';
 
 const activities = [
   {
@@ -39,6 +39,12 @@ const activities = [
     description: 'Practice writing letters with AI feedback.',
     href: '/letter-writing',
     icon: <Mail className="w-8 h-8" />,
+  },
+  {
+    title: 'Story Writing',
+    description: 'Write your own story with AI feedback.',
+    href: '/story-writing',
+    icon: <PenSquare className="w-8 h-8" />,
   },
   {
     title: 'Final Test',
