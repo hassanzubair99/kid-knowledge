@@ -105,10 +105,15 @@ export function ComprehensionGame() {
         <Trophy className="w-16 h-16 text-yellow-400 mx-auto mb-4" />
         <h2 className="text-3xl font-bold mb-2">Story Complete!</h2>
         <p className="text-muted-foreground mb-6 text-lg">You've answered all the questions for "{selectedStory?.title}". Well done!</p>
-        <Button onClick={restartGame}>
-          <RefreshCw className="mr-2 h-4 w-4" />
-          Choose Another Story
-        </Button>
+        <div className="flex flex-col sm:flex-row gap-2 justify-center">
+            <Button onClick={restartGame}>
+              <RefreshCw className="mr-2 h-4 w-4" />
+              Choose Another Story
+            </Button>
+            <Button variant="outline" onClick={backToSelection}>
+                <ChevronLeft className="mr-2 h-4 w-4" /> Back to Selection
+            </Button>
+        </div>
       </Card>
     );
   }

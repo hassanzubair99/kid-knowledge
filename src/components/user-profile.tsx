@@ -58,14 +58,14 @@ export function UserProfile() {
   return (
     <Dialog onOpenChange={(open) => { if (open) { setTempName(name); setTempAvatarFile(null); } }}>
       <DialogTrigger asChild>
-        <div className="flex items-center gap-3 cursor-pointer group">
-           <span className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+        <div className="flex items-center gap-2 sm:gap-3 cursor-pointer group">
+           <span className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors hidden sm:inline">
             Welcome, {name}!
           </span>
-          <Avatar className="h-14 w-14 border-2 border-primary/50 group-hover:border-primary transition-all">
+          <Avatar className="h-12 w-12 sm:h-14 sm:w-14 border-2 border-primary/50 group-hover:border-primary transition-all">
             <AvatarImage src={avatar} alt={name} />
             <AvatarFallback>
-              <User className="h-8 w-8" />
+              <User className="h-7 w-7 sm:h-8 sm:w-8" />
             </AvatarFallback>
           </Avatar>
         </div>

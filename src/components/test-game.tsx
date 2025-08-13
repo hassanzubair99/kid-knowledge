@@ -44,7 +44,7 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return [...array].sort(() => Math.random() - 0.5);
 };
 
-const TEST_LENGTH = 40;
+const TEST_LENGTH = 20; // Reduced for better demo experience
 const TEST_DURATION_SECONDS = 2 * 60 * 60; // 2 hours
 
 function generateMathQuestion(): TestQuestion {
@@ -124,7 +124,7 @@ export function TestGame() {
   
   useEffect(() => {
     if (gameState !== 'playing' || timeLeft <= 0) {
-      if(timeLeft <= 0) {
+      if(timeLeft <= 0 && gameState === 'playing') {
         setGameState('finished');
       }
       return;
@@ -232,7 +232,7 @@ export function TestGame() {
     
     const calculateReportData = (scores: { [key: string]: { correct: number; total: number } }) => {
         return Object.entries(scores).map(([name, scoreData]) => {
-            const percentage = Math.round((scoreData.correct / scoreData.total) * 100);
+            const percentage = scoreData.total > 0 ? Math.round((scoreData.correct / scoreData.total) * 100) : 0;
             return {
                 name,
                 score: `${scoreData.correct}/${scoreData.total}`,
@@ -247,7 +247,7 @@ export function TestGame() {
 
 
     const totalCorrect = answers.filter(a => a.isCorrect).length;
-    const totalQuestions = answers.length > 0 ? answers.length : testQuestions.length;
+    const totalQuestions = answers.length;
     const answeredQuestions = answers.length;
     const overallPercentage = answeredQuestions > 0 ? Math.round((totalCorrect / answeredQuestions) * 100) : 0;
     const overallGrade = getGrade(overallPercentage);
@@ -332,7 +332,7 @@ export function TestGame() {
             </div>
             <div className='text-right'>
                 <p className="text-sm font-medium text-muted-foreground">Question {currentQuestionIndex + 1} of {testQuestions.length}</p>
-                <Progress value={((currentQuestionIndex + 1) / testQuestions.length) * 100} className="w-32 mt-1" />
+                <Progress value={((currentQuestionIndex + 1) / testQuestions.length) * 100} className="w-full sm:w-32 mt-1" />
             </div>
         </div>
         <CardDescription className="pt-4 font-semibold text-base text-center">Category: {currentQuestion.category} {currentQuestion.questionType === 'grammar' && `(${currentQuestion.tense})`}</CardDescription>

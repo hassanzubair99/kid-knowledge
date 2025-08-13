@@ -122,8 +122,8 @@ export default function Home() {
               key={activity.title}
               className="group block"
             >
-              <Card className={`h-full bg-card border-2 border-border/20 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col`}>
-                <div className={`flex-shrink-0 p-6 lg:p-8 flex items-center justify-center bg-primary/5 rounded-t-lg`}>
+              <Card className="h-full bg-card border-2 border-border/20 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col">
+                <div className="flex-shrink-0 p-6 lg:p-8 flex items-center justify-center bg-primary/5 rounded-t-lg">
                   <div className="p-4 rounded-full bg-primary/10 text-primary">
                     {activity.icon}
                   </div>

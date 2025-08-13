@@ -20,7 +20,7 @@ type ColorPaletteProps = {
 
 export function ColorPalette({ selectedColor, onColorSelect }: ColorPaletteProps) {
   return (
-    <div className="flex flex-wrap justify-center gap-3 md:gap-4 p-4 bg-card rounded-xl shadow-lg border border-border">
+    <div className="flex flex-wrap justify-center items-center gap-3 md:gap-4 p-4 bg-card rounded-xl shadow-lg border border-border">
       {colors.map((color) => (
         <button
           key={color}
