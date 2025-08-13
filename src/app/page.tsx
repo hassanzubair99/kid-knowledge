@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked } from 'lucide-react';
+import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy } from 'lucide-react';
 
 const activities = [
   {
@@ -21,6 +21,12 @@ const activities = [
     description: 'Practice your grammar with fun exercises.',
     href: '/grammar',
     icon: <BookMarked className="w-8 h-8" />,
+  },
+  {
+    title: 'Comprehension',
+    description: 'Read stories and answer questions.',
+    href: '/comprehension',
+    icon: <BookCopy className="w-8 h-8" />,
   },
   {
     title: 'Spelling & Knowledge',
