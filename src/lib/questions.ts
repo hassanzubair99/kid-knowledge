@@ -69,7 +69,7 @@ export const questions: Question[] = [
   },
   // Mathematics
   { category: 'Mathematics', question: 'What is 5 + 3?', answer: '8', type: 'knowledge' },
-  { category: 'Mathematics', question: 'What is 10 − 4?', answer: '6', type: 'knowledge' },
+  { category: 'Mathematics', question: 'What is 10 - 4?', answer: '6', type: 'knowledge' },
   { category: 'Mathematics', question: 'What is 6 × 2?', answer: '12', type: 'knowledge' },
   { category: 'Mathematics', question: 'What is 20 ÷ 5?', answer: '4', type: 'knowledge' },
   {

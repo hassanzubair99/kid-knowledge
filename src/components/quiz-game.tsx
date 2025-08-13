@@ -178,12 +178,12 @@ export function QuizGame() {
   return (
     <>
       <div className="relative flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8">
-        <div className="absolute top-4 left-4">
+        <div className="absolute top-4 left-4 sm:top-6 sm:left-6">
             <Button variant="outline" size="icon" onClick={() => router.push('/quiz')} className="h-10 w-10 sm:h-12 sm:w-12 rounded-full">
               <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" />
             </Button>
         </div>
-        <div className="absolute top-4 right-4 bg-card text-card-foreground font-bold px-4 py-2 sm:px-5 sm:py-3 rounded-full text-base sm:text-xl shadow-lg border">
+        <div className="absolute top-4 right-4 sm:top-6 sm:right-6 bg-card text-card-foreground font-bold px-4 py-2 sm:px-5 sm:py-3 rounded-full text-base sm:text-xl shadow-lg border">
           Score: {score}
         </div>
         

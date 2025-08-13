@@ -13,6 +13,8 @@ import { RefreshCw, Trophy, Timer } from 'lucide-react';
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Confetti } from './confetti';
 import { markActivityAsCompleted } from '@/lib/activity-tracker';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, LabelList } from 'recharts';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 
 
 type GameState = 'playing' | 'finished';
@@ -93,19 +95,14 @@ function generateMathQuestion(): TestQuestion {
 
 
 export function TestGame() {
-  const [gameState, setGameState] = useState<GameState>('playing');
   const [testQuestions, setTestQuestions] = useState<TestQuestion[]>([]);
+  const [gameState, setGameState] = useState<GameState>('playing');
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswer, setUserAnswer] = useState('');
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [timeLeft, setTimeLeft] = useState(TEST_DURATION_SECONDS);
 
-  const finishTest = useCallback(() => {
-    setGameState('finished');
-    markActivityAsCompleted('final-test');
-  }, []);
-
-  useEffect(() => {
+  const generateAndSetQuestions = useCallback(() => {
     // Combine all question types
     const allKnowledgeQuestions: TestQuestion[] = knowledgeQuestions.map(q => ({...q, questionType: 'knowledge'}));
     const allGrammarQuestions: TestQuestion[] = grammarQuestions.map(q => ({...q, questionType: 'grammar', question: q.question.replace('____', `(${q.verb})`)}));
@@ -128,6 +125,15 @@ export function TestGame() {
     ];
     
     setTestQuestions(shuffleArray(combinedQuestions).slice(0, TEST_LENGTH));
+  }, []);
+
+  useEffect(() => {
+    generateAndSetQuestions();
+  }, [generateAndSetQuestions]);
+
+  const finishTest = useCallback(() => {
+    setGameState('finished');
+    markActivityAsCompleted('final-test');
   }, []);
   
   useEffect(() => {
@@ -164,26 +170,7 @@ export function TestGame() {
   }, [currentQuestion, userAnswer, currentQuestionIndex, testQuestions.length, finishTest]);
 
   const restartGame = () => {
-    const allKnowledgeQuestions: TestQuestion[] = knowledgeQuestions.map(q => ({...q, questionType: 'knowledge'}));
-    const allGrammarQuestions: TestQuestion[] = grammarQuestions.map(q => ({...q, questionType: 'grammar', question: q.question.replace('____', `(${q.verb})`)}));
-    const allComprehensionQuestions: TestQuestion[] = comprehensions.flatMap(story => 
-        story.questions.map(q => ({
-            ...q,
-            questionType: 'comprehension' as const,
-            passage: story.passage,
-            title: story.title,
-            category: 'Comprehension'
-        }))
-    );
-    const allMathQuestions: TestQuestion[] = Array.from({ length: 20 }, generateMathQuestion);
-
-    const combinedQuestions = [
-        ...allKnowledgeQuestions,
-        ...allGrammarQuestions,
-        ...allComprehensionQuestions,
-        ...allMathQuestions,
-    ];
-    setTestQuestions(shuffleArray(combinedQuestions).slice(0, TEST_LENGTH));
+    generateAndSetQuestions();
     setCurrentQuestionIndex(0);
     setAnswers([]);
     setUserAnswer('');
@@ -245,6 +232,7 @@ export function TestGame() {
                 name,
                 score: `${scoreData.correct}/${scoreData.total}`,
                 percentage: `${percentage}%`,
+                percentageValue: percentage,
                 grade: getGrade(percentage)
             }
         });
@@ -260,12 +248,14 @@ export function TestGame() {
     const overallPercentage = answeredQuestions > 0 ? Math.round((totalCorrect / answeredQuestions) * 100) : 0;
     const overallGrade = getGrade(overallPercentage);
 
-    return { reportData, grammarReportData, overallPercentage, overallGrade, totalCorrect, totalQuestions: answeredQuestions, allQuestions: testQuestions.length };
+    const chartData = reportData.map(item => ({ name: item.name, value: item.percentageValue, fill: `hsl(var(--chart-${(reportData.indexOf(item) % 5) + 1}))` }));
+
+    return { reportData, grammarReportData, chartData, overallPercentage, overallGrade, totalCorrect, totalQuestions: answeredQuestions, allQuestions: testQuestions.length };
   }, [gameState, answers, testQuestions.length]);
 
   if (gameState === 'finished' && results) {
     return (
-      <div className="relative w-full max-w-4xl">
+      <div className="relative w-full max-w-4xl space-y-6">
         <Confetti />
         <Card className="p-2 sm:p-4">
           <CardHeader className="text-center p-2 sm:p-4">
@@ -320,6 +310,31 @@ export function TestGame() {
               </Button>
           </CardFooter>
         </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>Performance Breakdown</CardTitle>
+                <CardDescription>This chart shows your percentage score in each subject. Lower bars indicate areas that may need more practice.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                 <ChartContainer config={{}} className="h-[250px] sm:h-[300px] w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={results.chartData} layout="vertical" margin={{ left: 10, right: 30 }}>
+                             <CartesianGrid horizontal={false} />
+                             <XAxis type="number" domain={[0, 100]} tickFormatter={(value) => `${value}%`} />
+                             <YAxis dataKey="name" type="category" width={110} tickLine={false} axisLine={false} />
+                             <ChartTooltip
+                                content={<ChartTooltipContent />}
+                              />
+                             <Bar dataKey="value" radius={5}>
+                                <LabelList dataKey="value" position="right" offset={8} className="fill-foreground font-semibold" formatter={(value: number) => `${value}%`} />
+                             </Bar>
+                        </BarChart>
+                    </ResponsiveContainer>
+                </ChartContainer>
+            </CardContent>
+        </Card>
+
       </div>
     );
   }
@@ -336,7 +351,7 @@ export function TestGame() {
   return (
     <Card className="w-full max-w-4xl">
       <CardHeader>
-        <div className='flex justify-between items-center'>
+        <div className='flex flex-col sm:flex-row justify-between items-center gap-4'>
             <div className="flex items-center gap-2 text-lg font-semibold text-primary">
                 <Timer className="w-6 h-6"/>
                 <span>{formatTime(timeLeft)}</span>
