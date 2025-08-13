@@ -1,12 +1,17 @@
 
-import { QuizGame } from '@/components/quiz-game';
+'use client';
+
+import dynamic from 'next/dynamic';
 import { QuizGameSkeleton } from '@/components/quiz-game-skeleton';
-import { Suspense } from 'react';
+
+const QuizGame = dynamic(
+  () => import('@/components/quiz-game').then((mod) => mod.QuizGame),
+  {
+    ssr: false,
+    loading: () => <QuizGameSkeleton />,
+  }
+);
 
 export default function StartQuizPage() {
-  return (
-    <Suspense fallback={<QuizGameSkeleton />}>
-      <QuizGame />
-    </Suspense>
-  );
+  return <QuizGame />;
 }
