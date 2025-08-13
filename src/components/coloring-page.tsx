@@ -1,13 +1,17 @@
+
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { ColorPalette } from './color-palette';
 import { Button } from './ui/button';
 import { Eraser, Trash2, Check } from 'lucide-react';
+import { Confetti } from './confetti';
+import { markActivityAsCompleted } from '@/lib/activity-tracker';
 
 interface ColoringPageProps {
   svgContent: string;
   onFinish?: () => void;
+  activityId: string;
 }
 
 const getProcessedSvg = (svgString: string, currentFills: Record<string, string>) => {
@@ -35,9 +39,10 @@ const getProcessedSvg = (svgString: string, currentFills: Record<string, string>
 };
 
 
-function ColoringPageComponent({ svgContent, onFinish }: ColoringPageProps) {
+function ColoringPageComponent({ svgContent, onFinish, activityId }: ColoringPageProps) {
   const [selectedColor, setSelectedColor] = useState('#8B5CF6');
   const [fills, setFills] = useState<Record<string, string>>({});
+  const [showConfetti, setShowConfetti] = useState(false);
 
   useEffect(() => {
     setFills({});
@@ -71,8 +76,17 @@ function ColoringPageComponent({ svgContent, onFinish }: ColoringPageProps) {
     setSelectedColor('transparent');
   }, []);
 
+  const handleFinish = () => {
+    markActivityAsCompleted(activityId);
+    setShowConfetti(true);
+    if (onFinish) {
+      setTimeout(onFinish, 2000); // wait for confetti
+    }
+  }
+
   return (
-    <div className="flex flex-col items-center gap-8 w-full">
+    <div className="flex flex-col items-center gap-8 w-full relative">
+        {showConfetti && <Confetti />}
         <div
             onClick={handleColorClick}
             className="w-full aspect-square border-4 border-primary rounded-lg shadow-2xl p-4 bg-white cursor-pointer"
@@ -90,7 +104,7 @@ function ColoringPageComponent({ svgContent, onFinish }: ColoringPageProps) {
                     Clear All
                 </Button>
                 {onFinish && (
-                    <Button onClick={onFinish} className="h-12 text-base bg-green-500 hover:bg-green-600">
+                    <Button onClick={handleFinish} className="h-12 text-base bg-green-500 hover:bg-green-600">
                         <Check className="mr-2" />
                         Done
                     </Button>

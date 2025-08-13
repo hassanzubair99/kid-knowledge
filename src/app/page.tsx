@@ -1,69 +1,80 @@
+
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { UserProfile } from '@/components/user-profile';
-import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy, Mail, PenSquare, Search } from 'lucide-react';
+import { Calculator, Palette, Hash, CaseSensitive, ArrowRight, SpellCheck, ClipboardList, BookMarked, BookCopy, Mail, PenSquare, Search, CheckCircle2 } from 'lucide-react';
 
 const activities = [
   {
+    id: 'math-quiz',
     title: 'Math Quiz',
     description: 'Challenge yourself with fun math problems.',
     href: '/quiz',
     icon: <Calculator className="w-8 h-8" />,
   },
   {
+    id: 'shape-coloring',
     title: 'Shape Coloring',
     description: 'Unleash your creativity with colorful shapes.',
     href: '/coloring',
     icon: <Palette className="w-8 h-8" />,
   },
    {
+    id: 'grammar',
     title: 'English Grammar',
     description: 'Practice your grammar with fun exercises.',
     href: '/grammar',
     icon: <BookMarked className="w-8 h-8" />,
   },
   {
+    id: 'comprehension',
     title: 'Comprehension',
     description: 'Read stories and answer questions.',
     href: '/comprehension',
     icon: <BookCopy className="w-8 h-8" />,
   },
   {
+    id: 'spelling',
     title: 'Spelling & Knowledge',
     description: 'Test your knowledge and spelling skills.',
     href: '/spelling',
     icon: <SpellCheck className="w-8 h-8" />,
   },
   {
+    id: 'letter-writing',
     title: 'Letter Writing',
     description: 'Practice writing letters with AI feedback.',
     href: '/letter-writing',
     icon: <Mail className="w-8 h-8" />,
   },
   {
+    id: 'story-writing',
     title: 'Story Writing',
     description: 'Write your own story with AI feedback.',
     href: '/story-writing',
     icon: <PenSquare className="w-8 h-8" />,
   },
   {
+    id: 'final-test',
     title: 'Final Test',
     description: 'A comprehensive test of all subjects.',
     href: '/test',
     icon: <ClipboardList className="w-8 h-8" />,
   },
   {
+    id: 'number-coloring',
     title: 'Number Coloring',
     description: 'Learn numbers by coloring them in.',
     href: '/number-coloring/1',
     icon: <Hash className="w-8 h-8" />,
   },
   {
+    id: 'alphabet-coloring',
     title: 'Alphabet Fun',
     description: 'Master the ABCs in a playful way.',
     href: '/alphabet/a',
@@ -73,6 +84,14 @@ const activities = [
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [completedActivities, setCompletedActivities] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    const completed = localStorage.getItem('completedActivities');
+    if (completed) {
+      setCompletedActivities(new Set(JSON.parse(completed)));
+    }
+  }, []);
 
   const filteredActivities = useMemo(() => {
     if (!searchQuery) {
@@ -123,10 +142,13 @@ export default function Home() {
               className="group block"
             >
               <Card className="h-full bg-card border-2 border-border/20 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col">
-                <div className="flex-shrink-0 p-6 lg:p-8 flex items-center justify-center bg-primary/5 rounded-t-lg">
+                <div className="flex-shrink-0 p-6 lg:p-8 flex items-center justify-between bg-primary/5 rounded-t-lg">
                   <div className="p-4 rounded-full bg-primary/10 text-primary">
                     {activity.icon}
                   </div>
+                  {completedActivities.has(activity.id) && (
+                     <CheckCircle2 className="w-8 h-8 text-green-500" />
+                  )}
                 </div>
                 <div className="flex flex-col flex-grow">
                   <CardHeader className="space-y-0 pb-2">

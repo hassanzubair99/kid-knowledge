@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useEffect, useCallback } from 'react';
@@ -8,6 +9,9 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { CheckCircle, XCircle, RefreshCw, Trophy, Lightbulb } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { Confetti } from './confetti';
+import { markActivityAsCompleted } from '@/lib/activity-tracker';
+
 
 type GameState = 'playing' | 'incorrect' | 'correct' | 'finished';
 
@@ -23,6 +27,7 @@ export function SpellingGame() {
   const [practiceInput, setPracticeInput] = useState('');
   const [practiceCount, setPracticeCount] = useState(0);
   const [incorrectAttempts, setIncorrectAttempts] = useState(0);
+  const [showConfetti, setShowConfetti] = useState(false);
 
   const currentQuestion = useMemo(() => shuffledQuestions[currentQuestionIndex], [shuffledQuestions, currentQuestionIndex]);
 
@@ -45,6 +50,8 @@ export function SpellingGame() {
       resetStateForNextQuestion();
     } else {
       setGameState('finished');
+      markActivityAsCompleted('spelling');
+      setShowConfetti(true);
     }
   };
 
@@ -71,19 +78,23 @@ export function SpellingGame() {
     setShuffledQuestions(shuffleArray(questions));
     setCurrentQuestionIndex(0);
     resetStateForNextQuestion();
+    setShowConfetti(false);
   };
 
   if (gameState === 'finished') {
     return (
-      <Card className="text-center p-6">
-        <Trophy className="w-16 h-16 text-yellow-400 mx-auto mb-4" />
-        <h2 className="text-3xl font-bold mb-2">Quiz Complete!</h2>
-        <p className="text-muted-foreground mb-6 text-lg">You've answered all the questions. Well done!</p>
-        <Button onClick={restartGame}>
-          <RefreshCw className="mr-2 h-4 w-4" />
-          Play Again
-        </Button>
-      </Card>
+      <div className="relative">
+        {showConfetti && <Confetti />}
+        <Card className="text-center p-6">
+          <Trophy className="w-16 h-16 text-yellow-400 mx-auto mb-4" />
+          <h2 className="text-3xl font-bold mb-2">Quiz Complete!</h2>
+          <p className="text-muted-foreground mb-6 text-lg">You've answered all the questions. Well done!</p>
+          <Button onClick={restartGame}>
+            <RefreshCw className="mr-2 h-4 w-4" />
+            Play Again
+          </Button>
+        </Card>
+      </div>
     );
   }
 

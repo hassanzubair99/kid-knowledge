@@ -11,6 +11,9 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { RefreshCw, Trophy, Timer } from 'lucide-react';
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Confetti } from './confetti';
+import { markActivityAsCompleted } from '@/lib/activity-tracker';
+
 
 type GameState = 'playing' | 'finished';
 
@@ -97,6 +100,11 @@ export function TestGame() {
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [timeLeft, setTimeLeft] = useState(TEST_DURATION_SECONDS);
 
+  const finishTest = useCallback(() => {
+    setGameState('finished');
+    markActivityAsCompleted('final-test');
+  }, []);
+
   useEffect(() => {
     // Combine all question types
     const allKnowledgeQuestions: TestQuestion[] = knowledgeQuestions.map(q => ({...q, questionType: 'knowledge'}));
@@ -125,7 +133,7 @@ export function TestGame() {
   useEffect(() => {
     if (gameState !== 'playing' || timeLeft <= 0) {
       if(timeLeft <= 0 && gameState === 'playing') {
-        setGameState('finished');
+        finishTest();
       }
       return;
     }
@@ -135,7 +143,7 @@ export function TestGame() {
     }, 1000);
 
     return () => clearInterval(timerId);
-  }, [gameState, timeLeft]);
+  }, [gameState, timeLeft, finishTest]);
 
 
   const currentQuestion = useMemo(() => testQuestions[currentQuestionIndex], [testQuestions, currentQuestionIndex]);
@@ -151,9 +159,9 @@ export function TestGame() {
       setCurrentQuestionIndex(prev => prev + 1);
       setUserAnswer('');
     } else {
-      setGameState('finished');
+      finishTest();
     }
-  }, [currentQuestion, userAnswer, currentQuestionIndex, testQuestions.length]);
+  }, [currentQuestion, userAnswer, currentQuestionIndex, testQuestions.length, finishTest]);
 
   const restartGame = () => {
     const allKnowledgeQuestions: TestQuestion[] = knowledgeQuestions.map(q => ({...q, questionType: 'knowledge'}));
@@ -257,59 +265,62 @@ export function TestGame() {
 
   if (gameState === 'finished' && results) {
     return (
-      <Card className="p-2 sm:p-4 w-full max-w-4xl">
-        <CardHeader className="text-center p-2 sm:p-4">
-          <Trophy className="w-12 h-12 sm:w-16 sm:h-16 text-yellow-400 mx-auto mb-4" />
-          <CardTitle className="text-2xl sm:text-3xl font-bold">Test Complete!</CardTitle>
-          <CardDescription className="text-base sm:text-lg text-muted-foreground mt-2">
-            Here is your detailed report card.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-            <Table>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead className="font-bold">Subject</TableHead>
-                        <TableHead className="text-right font-bold">Score</TableHead>
-                        <TableHead className="text-right font-bold">Percentage</TableHead>
-                        <TableHead className="text-right font-bold">Grade</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {results.reportData.map((row) => (
-                        <TableRow key={row.name}>
-                            <TableCell className="font-medium">{row.name}</TableCell>
-                            <TableCell className="text-right">{row.score}</TableCell>
-                            <TableCell className="text-right">{row.percentage}</TableCell>
-                            <TableCell className="text-right font-semibold">{row.grade}</TableCell>
-                        </TableRow>
-                    ))}
-                    {results.grammarReportData.map((row) => (
-                         <TableRow key={row.name}>
-                            <TableCell className="font-medium pl-8 text-sm text-muted-foreground">└ {row.name}</TableCell>
-                            <TableCell className="text-right text-sm text-muted-foreground">{row.score}</TableCell>
-                            <TableCell className="text-right text-sm text-muted-foreground">{row.percentage}</TableCell>
-                            <TableCell className="text-right font-semibold text-sm text-muted-foreground">{row.grade}</TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
-                <TableFooter>
-                    <TableRow className="bg-muted/50">
-                        <TableHead className="font-extrabold text-lg">Grand Total ({results.totalQuestions}/{results.allQuestions} answered)</TableHead>
-                        <TableHead className="text-right font-extrabold text-lg">{results.totalCorrect}/{results.totalQuestions}</TableHead>
-                        <TableHead className="text-right font-extrabold text-lg">{results.overallPercentage}%</TableHead>
-                        <TableHead className="text-right font-extrabold text-lg">{results.overallGrade}</TableHead>
-                    </TableRow>
-                </TableFooter>
-            </Table>
-        </CardContent>
-        <CardFooter className="flex justify-center mt-4">
-            <Button onClick={restartGame}>
-                <RefreshCw className="mr-2 h-4 w-4" />
-                Play Again
-            </Button>
-        </CardFooter>
-      </Card>
+      <div className="relative w-full max-w-4xl">
+        <Confetti />
+        <Card className="p-2 sm:p-4">
+          <CardHeader className="text-center p-2 sm:p-4">
+            <Trophy className="w-12 h-12 sm:w-16 sm:h-16 text-yellow-400 mx-auto mb-4" />
+            <CardTitle className="text-2xl sm:text-3xl font-bold">Test Complete!</CardTitle>
+            <CardDescription className="text-base sm:text-lg text-muted-foreground mt-2">
+              Here is your detailed report card.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+              <Table>
+                  <TableHeader>
+                      <TableRow>
+                          <TableHead className="font-bold">Subject</TableHead>
+                          <TableHead className="text-right font-bold">Score</TableHead>
+                          <TableHead className="text-right font-bold">Percentage</TableHead>
+                          <TableHead className="text-right font-bold">Grade</TableHead>
+                      </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                      {results.reportData.map((row) => (
+                          <TableRow key={row.name}>
+                              <TableCell className="font-medium">{row.name}</TableCell>
+                              <TableCell className="text-right">{row.score}</TableCell>
+                              <TableCell className="text-right">{row.percentage}</TableCell>
+                              <TableCell className="text-right font-semibold">{row.grade}</TableCell>
+                          </TableRow>
+                      ))}
+                      {results.grammarReportData.map((row) => (
+                           <TableRow key={row.name}>
+                              <TableCell className="font-medium pl-8 text-sm text-muted-foreground">└ {row.name}</TableCell>
+                              <TableCell className="text-right text-sm text-muted-foreground">{row.score}</TableCell>
+                              <TableCell className="text-right text-sm text-muted-foreground">{row.percentage}</TableCell>
+                              <TableCell className="text-right font-semibold text-sm text-muted-foreground">{row.grade}</TableCell>
+                          </TableRow>
+                      ))}
+                  </TableBody>
+                  <TableFooter>
+                      <TableRow className="bg-muted/50">
+                          <TableHead className="font-extrabold text-lg">Grand Total ({results.totalQuestions}/{results.allQuestions} answered)</TableHead>
+                          <TableHead className="text-right font-extrabold text-lg">{results.totalCorrect}/{results.totalQuestions}</TableHead>
+                          <TableHead className="text-right font-extrabold text-lg">{results.overallPercentage}%</TableHead>
+                          <TableHead className="text-right font-extrabold text-lg">{results.overallGrade}</TableHead>
+                      </TableRow>
+                  </TableFooter>
+              </Table>
+          </CardContent>
+          <CardFooter className="flex justify-center mt-4">
+              <Button onClick={restartGame}>
+                  <RefreshCw className="mr-2 h-4 w-4" />
+                  Play Again
+              </Button>
+          </CardFooter>
+        </Card>
+      </div>
     );
   }
 

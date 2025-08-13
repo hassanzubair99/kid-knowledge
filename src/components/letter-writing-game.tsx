@@ -6,8 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { checkLetter, type LetterCheckerOutput } from '@/app/letter-writing/actions';
-import { Loader2, Wand2, ArrowLeft } from 'lucide-react';
+import { Wand2, ArrowLeft } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
+import { Spinner } from './spinner';
+import { markActivityAsCompleted } from '@/lib/activity-tracker';
 
 const topics = [
   'Write a letter to your favorite superhero.',
@@ -46,6 +48,7 @@ export function LetterWritingGame() {
     const result = await checkLetter({ topic: selectedTopic, letter: letterContent });
     if (result.success) {
       setFeedback(result.data);
+      markActivityAsCompleted('letter-writing');
     } else {
       // Handle error case, maybe show a toast
       console.error(result.error);
@@ -101,7 +104,7 @@ export function LetterWritingGame() {
         </CardContent>
         <CardFooter>
           {gameState === 'writing' && (
-            <Button onClick={handleCheckLetter} className="w-full">
+            <Button onClick={handleCheckLetter} className="w-full" disabled={letterContent.length < 10}>
               <Wand2 className="mr-2 h-4 w-4" />
               Check My Letter
             </Button>
@@ -110,9 +113,9 @@ export function LetterWritingGame() {
       </Card>
       
       {gameState === 'loading' && (
-        <div className="flex items-center justify-center gap-2 text-muted-foreground">
-          <Loader2 className="animate-spin h-6 w-6" />
-          <p className="text-lg">AI is checking your letter...</p>
+        <div className="flex flex-col items-center justify-center gap-2 text-muted-foreground p-8">
+          <Spinner />
+          <p className="text-lg mt-4">AI is checking your letter...</p>
         </div>
       )}
 

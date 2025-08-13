@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useRouter, useParams } from 'next/navigation';
@@ -58,7 +59,7 @@ export default function NumberColoringPage() {
 
       <main className="w-full flex-grow flex flex-col items-center justify-center">
         <div className="w-full max-w-lg">
-          <ColoringPage svgContent={svgContent} onFinish={handleNext} />
+          <ColoringPage svgContent={svgContent} onFinish={handleNext} activityId="number-coloring" />
         </div>
       </main>
 

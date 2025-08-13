@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -8,6 +9,9 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { CheckCircle, XCircle, RefreshCw, Trophy, BookOpen, ChevronLeft } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { markActivityAsCompleted } from '@/lib/activity-tracker';
+import { Confetti } from './confetti';
+
 
 type GameState = 'selecting' | 'answering' | 'incorrect' | 'correct' | 'finished';
 
@@ -18,6 +22,7 @@ export function ComprehensionGame() {
   const [userAnswer, setUserAnswer] = useState('');
   const [practiceInput, setPracticeInput] = useState('');
   const [practiceCount, setPracticeCount] = useState(0);
+  const [showConfetti, setShowConfetti] = useState(false);
 
   const currentQuestion = selectedStory?.questions[currentQuestionIndex];
 
@@ -53,6 +58,8 @@ export function ComprehensionGame() {
       resetStateForNextQuestion();
     } else {
       setGameState('finished');
+      markActivityAsCompleted('comprehension');
+      setShowConfetti(true);
     }
   };
 
@@ -80,6 +87,7 @@ export function ComprehensionGame() {
     setSelectedStory(null);
     setCurrentQuestionIndex(0);
     resetStateForNextQuestion();
+    setShowConfetti(false);
   };
 
   if (gameState === 'selecting') {
@@ -101,20 +109,23 @@ export function ComprehensionGame() {
   
   if (gameState === 'finished') {
     return (
-      <Card className="text-center p-6">
-        <Trophy className="w-16 h-16 text-yellow-400 mx-auto mb-4" />
-        <h2 className="text-3xl font-bold mb-2">Story Complete!</h2>
-        <p className="text-muted-foreground mb-6 text-lg">You've answered all the questions for "{selectedStory?.title}". Well done!</p>
-        <div className="flex flex-col sm:flex-row gap-2 justify-center">
-            <Button onClick={restartGame}>
-              <RefreshCw className="mr-2 h-4 w-4" />
-              Choose Another Story
-            </Button>
-            <Button variant="outline" onClick={backToSelection}>
-                <ChevronLeft className="mr-2 h-4 w-4" /> Back to Selection
-            </Button>
-        </div>
-      </Card>
+      <div className="relative">
+        {showConfetti && <Confetti />}
+        <Card className="text-center p-6">
+          <Trophy className="w-16 h-16 text-yellow-400 mx-auto mb-4" />
+          <h2 className="text-3xl font-bold mb-2">Story Complete!</h2>
+          <p className="text-muted-foreground mb-6 text-lg">You've answered all the questions for "{selectedStory?.title}". Well done!</p>
+          <div className="flex flex-col sm:flex-row gap-2 justify-center">
+              <Button onClick={restartGame}>
+                <RefreshCw className="mr-2 h-4 w-4" />
+                Choose Another Story
+              </Button>
+              <Button variant="outline" onClick={backToSelection}>
+                  <ChevronLeft className="mr-2 h-4 w-4" /> Back to Selection
+              </Button>
+          </div>
+        </Card>
+      </div>
     );
   }
   

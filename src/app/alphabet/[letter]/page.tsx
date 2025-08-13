@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useRouter, useParams } from 'next/navigation';
@@ -57,7 +58,7 @@ export default function LetterColoringPage() {
 
       <div className="flex-grow flex flex-col items-center justify-center">
         <div className="w-full max-w-lg">
-            <ColoringPage svgContent={letterSvg} onFinish={handleNext} />
+            <ColoringPage svgContent={letterSvg} onFinish={handleNext} activityId="alphabet-coloring" />
         </div>
       </div>
     </main>
