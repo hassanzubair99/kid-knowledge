@@ -46,6 +46,13 @@ const activities = [
     icon: <SpellCheck className="w-8 h-8" />,
   },
   {
+    id: 'number-spelling',
+    title: 'Number Spelling',
+    description: 'Learn how to spell numbers correctly.',
+    href: '/number-spelling',
+    icon: <SpellCheck className="w-8 h-8" />,
+  },
+  {
     id: 'letter-writing',
     title: 'Letter Writing',
     description: 'Practice writing letters with AI feedback.',
@@ -86,10 +93,19 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const [completedActivities, setCompletedActivities] = useState<Set<string>>(new Set());
 
-  useEffect(() => {
+  const updateCompletedActivities = () => {
+    if (typeof window === 'undefined') return;
     const completed = localStorage.getItem('completedActivities');
     if (completed) {
       setCompletedActivities(new Set(JSON.parse(completed)));
+    }
+  }
+
+  useEffect(() => {
+    updateCompletedActivities();
+    window.addEventListener('storage', updateCompletedActivities);
+    return () => {
+      window.removeEventListener('storage', updateCompletedActivities);
     }
   }, []);
 
