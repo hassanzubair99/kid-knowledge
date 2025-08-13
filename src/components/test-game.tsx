@@ -83,16 +83,15 @@ export function TestGame() {
 
     const totalCorrect = answers.filter(a => a.isCorrect).length;
     const totalQuestions = answers.length;
-    const overallPercentage = Math.round((totalCorrect / totalQuestions) * 100);
+    const overallPercentage = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
 
-    let grade = 'F';
-    if (overallPercentage >= 90) grade = 'A+';
-    else if (overallPercentage >= 80) grade = 'A';
-    else if (overallPercentage >= 70) grade = 'B';
-    else if (overallPercentage >= 60) grade = 'C';
-    else if (overallPercentage >= 50) grade = 'D';
+    let grade = 'Fail';
+    if (overallPercentage >= 90) grade = 'A';
+    else if (overallPercentage >= 80) grade = 'B';
+    else if (overallPercentage >= 70) grade = 'C';
+    else if (overallPercentage >= 60) grade = 'D';
 
-    return { chartData, overallPercentage, grade };
+    return { chartData, overallPercentage, grade, totalCorrect, totalQuestions };
   }, [gameState, answers]);
 
   if (gameState === 'finished' && results) {
@@ -101,8 +100,10 @@ export function TestGame() {
         <CardHeader className="text-center p-2 sm:p-4">
           <Trophy className="w-12 h-12 sm:w-16 sm:h-16 text-yellow-400 mx-auto mb-4" />
           <CardTitle className="text-2xl sm:text-3xl font-bold">Test Complete!</CardTitle>
-          <CardDescription className="text-base sm:text-lg text-muted-foreground">
-            You scored <span className="font-bold text-primary">{results.overallPercentage}%</span> and your grade is <span className="font-bold text-primary">{results.grade}</span>.
+          <CardDescription className="text-base sm:text-lg text-muted-foreground mt-2">
+            You answered <span className="font-bold text-primary">{results.totalCorrect}</span> out of <span className="font-bold text-primary">{results.totalQuestions}</span> questions correctly.
+            <br/>
+            Your score is <span className="font-bold text-primary">{results.overallPercentage}%</span> and your grade is <span className="font-bold text-primary">{results.grade}</span>.
           </CardDescription>
         </CardHeader>
         <CardContent>
