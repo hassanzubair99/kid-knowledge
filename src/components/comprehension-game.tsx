@@ -9,7 +9,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { CheckCircle, XCircle, RefreshCw, Trophy, BookOpen, ChevronLeft } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 
-type GameState = 'selecting' | 'reading' | 'answering' | 'incorrect' | 'correct' | 'finished';
+type GameState = 'selecting' | 'answering' | 'incorrect' | 'correct' | 'finished';
 
 export function ComprehensionGame() {
   const [gameState, setGameState] = useState<GameState>('selecting');
@@ -23,12 +23,10 @@ export function ComprehensionGame() {
 
   const handleSelectStory = (story: Comprehension) => {
     setSelectedStory(story);
-    setGameState('reading');
-  };
-  
-  const startAnswering = () => {
     setGameState('answering');
-  }
+    setCurrentQuestionIndex(0);
+    resetStateForNextQuestion();
+  };
   
   const backToSelection = () => {
     setGameState('selecting');
@@ -101,23 +99,6 @@ export function ComprehensionGame() {
     );
   }
   
-  if (gameState === 'reading' && selectedStory) {
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle>{selectedStory.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 whitespace-pre-line">
-                <p>{selectedStory.passage}</p>
-            </CardContent>
-            <CardFooter className="flex justify-between">
-                <Button variant="outline" onClick={backToSelection}><ChevronLeft className="mr-2"/>Back</Button>
-                <Button onClick={startAnswering}>Start Questions</Button>
-            </CardFooter>
-        </Card>
-    );
-  }
-
   if (gameState === 'finished') {
     return (
       <Card className="text-center p-6">
@@ -133,81 +114,89 @@ export function ComprehensionGame() {
   }
   
   if (!selectedStory || !currentQuestion) {
-      return <p>Loading...</p>
+      return (
+        <div className="text-center">
+            <p>Loading story...</p>
+            <Button variant="link" onClick={backToSelection}>Go back</Button>
+        </div>
+      );
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <div className='space-y-2'>
-             <button onClick={backToSelection} className="text-sm font-medium text-primary hover:underline flex items-center">
-                <ChevronLeft className="w-4 h-4 mr-1"/> Back to Stories
-            </button>
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <button onClick={backToSelection} className="text-sm font-medium text-primary hover:underline flex items-center mb-2">
+            <ChevronLeft className="w-4 h-4 mr-1"/> Back to Stories
+          </button>
+          <CardTitle>{selectedStory.title}</CardTitle>
+        </CardHeader>
+        <CardContent className="whitespace-pre-line max-h-60 overflow-y-auto">
+          <p>{selectedStory.passage}</p>
+        </CardContent>
+      </Card>
+    
+      <Card>
+        <CardHeader>
             <p className="text-sm font-medium text-center text-muted-foreground">Question {currentQuestionIndex + 1} of {selectedStory.questions.length}</p>
             <Progress value={((currentQuestionIndex + 1) / selectedStory.questions.length) * 100} className="w-full" />
-        </div>
-        <CardTitle className="text-xl sm:text-2xl pt-4">{currentQuestion.question}</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        {gameState === 'answering' && (
-          <>
-            <Textarea
-              placeholder="Type your answer here..."
-              value={userAnswer}
-              onChange={(e) => setUserAnswer(e.target.value)}
-              rows={3}
-            />
-            <Button onClick={handleCheckAnswer} className="w-full">Check Answer</Button>
-          </>
-        )}
+            <CardTitle className="text-xl sm:text-2xl pt-4">{currentQuestion.question}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {gameState === 'answering' && (
+            <>
+              <Textarea
+                placeholder="Type your answer here..."
+                value={userAnswer}
+                onChange={(e) => setUserAnswer(e.target.value)}
+                rows={3}
+              />
+              <Button onClick={handleCheckAnswer} className="w-full">Check Answer</Button>
+            </>
+          )}
 
-        {gameState === 'correct' && (
-          <Alert variant="default" className="bg-green-100 dark:bg-green-900/30 border-green-500">
-            <CheckCircle className="h-5 w-5 text-green-500" />
-            <AlertTitle className="text-green-700 dark:text-green-400">Correct!</AlertTitle>
-            <AlertDescription className="text-green-700 dark:text-green-400">
-              Great job! Loading next question...
-            </AlertDescription>
-          </Alert>
-        )}
-        
-        {gameState === 'incorrect' && (
-          <div className="space-y-4">
-            <Alert variant="destructive">
-              <XCircle className="h-5 w-5" />
-              <AlertTitle>Incorrect</AlertTitle>
-              <AlertDescription>
-                That's not quite right. The correct answer is: <strong className="font-bold">{currentQuestion.answer}</strong>
-                <br />
-                Please type the correct answer 3 times to practice.
+          {gameState === 'correct' && (
+            <Alert variant="default" className="bg-green-100 dark:bg-green-900/30 border-green-500">
+              <CheckCircle className="h-5 w-5 text-green-500" />
+              <AlertTitle className="text-green-700 dark:text-green-400">Correct!</AlertTitle>
+              <AlertDescription className="text-green-700 dark:text-green-400">
+                Great job! Loading next question...
               </AlertDescription>
             </Alert>
+          )}
+          
+          {gameState === 'incorrect' && (
+            <div className="space-y-4">
+              <Alert variant="destructive">
+                <XCircle className="h-5 w-5" />
+                <AlertTitle>Incorrect</AlertTitle>
+                <AlertDescription>
+                  That's not quite right. The correct answer is: <strong className="font-bold">{currentQuestion.answer}</strong>
+                  <br />
+                  Please type the correct answer 3 times to practice.
+                </AlertDescription>
+              </Alert>
 
-            <div className="space-y-2">
-               <p className="text-sm font-medium text-center">Practice {practiceCount} of 3</p>
-               <Progress value={(practiceCount / 3) * 100} className="w-full" />
-              <Textarea
-                placeholder={`Type "${currentQuestion.answer}" here`}
-                value={practiceInput}
-                onChange={(e) => setPracticeInput(e.target.value)}
-                rows={1}
-                onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && (e.preventDefault(), handlePracticeSubmit())}
-              />
-              <Button onClick={handlePracticeSubmit} className="w-full">Submit Practice</Button>
+              <div className="space-y-2">
+                 <p className="text-sm font-medium text-center">Practice {practiceCount} of 3</p>
+                 <Progress value={(practiceCount / 3) * 100} className="w-full" />
+                <Textarea
+                  placeholder={`Type "${currentQuestion.answer}" here`}
+                  value={practiceInput}
+                  onChange={(e) => setPracticeInput(e.target.value)}
+                  rows={1}
+                  onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && (e.preventDefault(), handlePracticeSubmit())}
+                />
+                <Button onClick={handlePracticeSubmit} className="w-full">Submit Practice</Button>
+              </div>
+              
+              <Button variant="outline" onClick={handleNextQuestion} className="w-full">
+                Skip Question
+              </Button>
             </div>
-            
-            <Button variant="outline" onClick={handleNextQuestion} className="w-full">
-              Skip Question
-            </Button>
-          </div>
-        )}
-         <details className="mt-4">
-            <summary className="cursor-pointer text-sm font-semibold text-primary">Need a hint? Click to re-read the story.</summary>
-            <div className="mt-2 p-4 bg-muted/50 rounded-lg whitespace-pre-line max-h-48 overflow-y-auto">
-                <p>{selectedStory.passage}</p>
-            </div>
-        </details>
-      </CardContent>
-    </Card>
+          )}
+        </CardContent>
+      </Card>
+    </div>
   );
 }
